@@ -530,7 +530,7 @@
                 St. Louis &amp; St. Charles Holiday Catalog • Dec 24–29, 2026
               </h1>
               <p class="text-xs sm:text-sm text-mutedslate mt-0.5">
-                Curated for Mom &amp; Dad • Pick something that catches your eye
+                Curated for Mom &amp; Dad • Pick anything that catches your eye
               </p>
             </div>
 
@@ -645,7 +645,7 @@
 
         <!-- Christmas Day Notice Banner (Shown only when Dec 25 is selected) -->
         <div id="dec25Notice" class="hidden bg-burgundy-50 border border-burgundy-600/20 rounded-xl px-4 py-3 text-xs text-burgundy-700 leading-relaxed">
-          <span class="font-semibold">Christmas Day (Fri, Dec 25) Note:</span> Most ticketed classes, shows, escape rooms, and light festivals close for Christmas Day. Outdoor strolls like St. Charles South Main Historic District and the Gateway Arch riverfront park grounds remain open, while our main lineup runs Dec 24 and Dec 26–29.
+          <span class="font-semibold">Christmas Day (Fri, Dec 25) Note:</span> Ticketed classes, shows, escape rooms, and holiday light venues take a holiday pause on Christmas Day. Our full curated lineup of reserved experiences runs on Thursday, Dec 24 and Saturday–Tuesday, Dec 26–29.
         </div>
 
         <!-- Results Status & Reset -->
@@ -884,343 +884,297 @@
 
   <script>
     /**
-     * 30 curated St. Louis & St. Charles holiday experiences (Dec 24–29, 2026).
-     * Strictly zero dollar signs, zero pricing, zero museums, zero pickleball, zero flight simulators.
+     * 30 curated St. Louis & St. Charles paid/ticketed/reserved holiday experiences (Dec 24–29, 2026).
+     * Strictly zero dollar signs, zero pricing references, and zero free-admission attractions.
      */
     const EXPERIENCES = [
-      // 1. Hands-On Classes (5)
+      // =====================================================================
+      // 1. LIVE SHOWS & HOLIDAY EVENTS (14)
+      // =====================================================================
       {
         id: 1,
-        title: "Third Degree Glass Factory Private Workshop",
-        category: "Hands-On Classes",
-        neighborhood: "Delmar Loop / Central West End",
-        duration: "2–2.5 Hours",
-        summary: "Work side-by-side with a glass artist in a private 2.5-hour hot-shop glassblowing session or 2-hour kiln-fused glass workshop.",
-        fullDescription: "Located in the Delmar Loop corridor, Third Degree Glass Factory hosts private studio workshops tailored for groups of four. Choose between molten hot-shop glassblowing or a kiln-fused glass class where everyone designs custom ornaments, tumblers, paperweights, or a collaborative glass tile quilt.",
-        highlights: [
-          "Private instruction tailored for a group of four",
-          "Choice of molten glassblowing or kiln-fused glass design",
-          "7-day kiln annealing with shipping available so your pieces arrive safely home"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Available Dec 26–29 by private advance reservation (typically closed Dec 24–25).",
-        locationAddress: "5200 Delmar Blvd, St. Louis, MO 63108",
-        setting: "Indoor • Working Glass Studio",
-        tags: ["Hands-On Maker", "Indoor & Warm", "Advance Booking"],
-        tips: "Finished glass pieces need 7 days in the annealing kiln to cool slowly—ask the studio to ship your creations home when we book."
-      },
-      {
-        id: 2,
-        title: "Kitchen Social Hands-On Cooking Class",
-        category: "Hands-On Classes",
-        neighborhood: "Chesterfield (Midway to St. Charles)",
-        duration: "2.5 Hours",
-        summary: "Chef-led cooking sessions on Saturday, Dec 26 ('La Dolce Vita Lunch' or 'Filet, Lobster & Stout') where everyone cooks and dines together.",
-        fullDescription: "Set in Chesterfield midway between St. Louis and St. Charles, Kitchen Social hosts lively culinary workshops designed for social groups. On Saturday, December 26, choose between 'La Dolce Vita Lunch' (11:00 AM–1:30 PM) or 'Filet, Lobster & Stout' (6:30 PM–9:00 PM).",
-        highlights: [
-          "Confirmed Sat Dec 26 sessions: La Dolce Vita Lunch & Filet, Lobster & Stout",
-          "Collaborative prep and cooking at shared kitchen stations",
-          "Sit-down multi-course meal together afterward"
-        ],
-        datePill: "Sat, Dec 26",
-        availableDates: ["Dec 26"],
-        scheduleDetails: "Sat, Dec 26: 11:00 AM–1:30 PM (Lunch) & 6:30 PM–9:00 PM (Dinner).",
-        locationAddress: "17049 N Outer 40 Rd, Chesterfield, MO 63005",
-        setting: "Indoor • Teaching Kitchen",
-        tags: ["Hands-On Maker", "Indoor & Warm", "Advance Booking"],
-        tips: "Holiday-week Saturday classes fill early, so let us know if either Saturday session catches your eye!"
-      },
-      {
-        id: 3,
-        title: "The Candle Fusion Studio",
-        category: "Hands-On Classes",
-        neighborhood: "City Foundry STL & Chesterfield",
-        duration: "45–60 Mins + Cooling",
-        summary: "Blend custom fragrances from 100+ scent oils—from campfire and leather to spiced vanilla—and hand-pour natural soy candles.",
-        fullDescription: "Available at both City Foundry STL in Midtown and The District in Chesterfield, this interactive candle bar guides your group through testing over 100 fragrance oils to invent a signature scent blend and pour your own soy candle.",
-        highlights: [
-          "Over 100 fragrance oils to test and blend",
-          "Hand-pour custom soy candles or room sprays",
-          "Pairs effortlessly with City Foundry Food Hall while candles cool"
-        ],
-        datePill: "Sat Dec 26 – Sun Dec 27",
-        availableDates: ["Dec 26", "Dec 27"],
-        scheduleDetails: "Open Sat, Dec 26 & Sun, Dec 27 (closed Mondays & Tuesdays, including Dec 28–29).",
-        locationAddress: "3730 Foundry Way, St. Louis, MO 63110 & Chesterfield",
-        setting: "Indoor • Fragrance & Pouring Bar",
-        tags: ["Hands-On Maker", "Indoor & Warm"],
-        tips: "Candles take about two hours to set—pour first, then grab lunch or dinner next door at City Foundry Food Hall before picking them up."
-      },
-      {
-        id: 4,
-        title: "Drip Team Prints Rug Tufting Workshop",
-        category: "Hands-On Classes",
-        neighborhood: "South St. Louis",
-        duration: "2.5–3 Hours",
-        summary: "Use an electric tufting gun to punch colorful yarn into a stretched backing frame and create a custom rug or textured wall hanging.",
-        fullDescription: "A tactile, creative fiber-arts studio experience in South St. Louis. Instructors walk beginners through projecting an outline, operating the tufting gun, and finishing the backing so everyone walks away with a custom piece.",
-        highlights: [
-          "Beginner-friendly instruction with electric tufting guns",
-          "Wide palette of yarn colors and custom outline projection",
-          "Take home a finished custom rug or wall hanging"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Sessions available Dec 26–29; advance booking required to prep frames.",
-        locationAddress: "South St. Louis, MO",
-        setting: "Indoor • Art Studio",
-        tags: ["Hands-On Maker", "Indoor & Warm", "Advance Booking"],
-        tips: "Picking bold, simple shapes or initials ahead of time gives plenty of time to tuft and trim."
-      },
-      {
-        id: 5,
-        title: "Woodcraft of St. Louis Woodworking & Lathe Class",
-        category: "Hands-On Classes",
-        neighborhood: "Maryland Heights (Off I-270)",
-        duration: "2.5–3 Hours",
-        summary: "Beginner woodworking and wood-lathe turning classes where small groups shape custom hardwood bowls, pens, or cutting boards.",
-        fullDescription: "Located off I-270 in Maryland Heights between St. Louis and St. Charles, Woodcraft's workshop classroom offers hands-on instruction with lathes and shop tools for making practical hardwood keepsakes.",
-        highlights: [
-          "Hands-on guidance with wood lathes and shop tools",
-          "Beginner-paced small-group format",
-          "Craft custom hardwood bowls or cutting boards"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Check holiday-week schedule Dec 26–29 (closed Dec 25); advance holiday booking required.",
-        locationAddress: "2077 Congressional Dr, St. Louis, MO 63146",
-        setting: "Indoor • Woodshop Classroom",
-        tags: ["Hands-On Maker", "Indoor & Warm", "Advance Booking"],
-        tips: "Great option if anyone loves working with wood—we can call ahead for small-group openings."
-      },
-
-      // 2. Escape & Puzzles (5)
-      {
-        id: 6,
-        title: "AMPLFY Games Interactive Challenge Arena",
-        category: "Escape & Puzzles",
-        neighborhood: "St. Charles",
-        duration: "60, 90, or 120 Mins",
-        summary: "Live RFID-wristband challenge arena built specifically for teams of 2–4 moving freely between physical, mental, and skill rooms.",
-        fullDescription: "Sister venue to Deadlock Escape in St. Charles, AMPLFY Games replaces a single locked room with an entire arena of fast-paced challenge rooms. Your team of four chooses 60, 90, or 120 minutes to crack patterns, test coordination, and compete for high scores.",
-        highlights: [
-          "Built specifically for teams of 2 to 4 players",
-          "RFID wristbands track progress across dozens of challenge rooms",
-          "Mix of logic puzzles, coordination games, and skill rooms"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Open Dec 26–29 (closed Dec 25; confirm Christmas Eve hours if visiting Dec 24).",
-        locationAddress: "St. Charles, MO",
-        setting: "Indoor • Interactive Challenge Arena",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "Advance Booking", "St. Charles Area"],
-        tips: "Wear comfortable sneakers—some rooms blend light physical coordination with logic puzzles."
-      },
-      {
-        id: 7,
-        title: "Mastermind Room Escape — 2026 Holiday Rooms",
-        category: "Escape & Puzzles",
-        neighborhood: "St. Charles & Downtown STL Pop-Up",
-        duration: "60 Minutes",
-        summary: "Private 60-minute holiday puzzle rooms: 'Christmas Vacation', 'Home Alone', 'Elf Escape', and 'Save the Mean One'.",
-        fullDescription: "Featuring four festive 2026 holiday escape rooms across St. Charles and Downtown St. Louis, all experiences are 100% private to your group and focus on clever puzzles rather than scares.",
-        highlights: [
-          "Four holiday themes: Christmas Vacation, Home Alone, Elf Escape & Save the Mean One",
-          "Private room guarantee for our group of four",
-          "Non-scary, puzzle-focused room designs"
-        ],
-        datePill: "Dec 26, 27 & 29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
-        scheduleDetails: "Open Sat Dec 26, Sun Dec 27 & Tue Dec 29 (closed Mon Dec 28 & Christmas Day).",
-        locationAddress: "St. Charles & Downtown St. Louis Locations",
-        setting: "Indoor • Private Escape Rooms",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "Advance Booking", "St. Charles Area"],
-        tips: "'Home Alone' (medium-to-advanced) and the new 'Christmas Vacation' room (medium) are standout picks for four adults."
-      },
-      {
-        id: 8,
-        title: "Deadlock Escape",
-        category: "Escape & Puzzles",
-        neighborhood: "St. Charles & St. Louis",
-        duration: "60 Minutes",
-        summary: "Tactile multi-room mystery and adventure escape rooms featuring hidden passages, trap doors, and mechanical puzzles.",
-        fullDescription: "Known locally for theatrical set builds and non-horror adventure storylines, Deadlock Escape immerses teams of four in multi-chamber adventures where solving mechanisms physically reveals new spaces.",
-        highlights: [
-          "High-production theatrical sets with hidden passages",
-          "Tactile, mechanical puzzles over standard padlocks",
-          "Private room guarantee for our group"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Open daily Dec 26–29; book time slots online in advance.",
-        locationAddress: "St. Charles & St. Louis, MO",
-        setting: "Indoor • Multi-Room Escape Experience",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "Advance Booking", "St. Charles Area"],
-        tips: "Every booking is automatically private, so it will just be the four of us."
-      },
-      {
-        id: 9,
-        title: "Adventures Of Intrigue",
-        category: "Escape & Puzzles",
-        neighborhood: "South St. Louis",
-        duration: "60–90 Mins (Self-Paced)",
-        summary: "A 9,500-square-foot open-concept tabletop-style mystery quest across themed sets with no locked doors or countdown timers.",
-        fullDescription: "Designed for people who love board games and storytelling without the pressure of a ticking clock, Adventures Of Intrigue lets your group wander freely through interconnected rooms gathering clues and solving tactile mysteries at your own pace.",
-        highlights: [
-          "No locked doors and no stressful 60-minute countdown timer",
-          "9,500 sq ft of interconnected storybook and detective sets",
-          "Includes seasonal winter holiday mysteries"
-        ],
-        datePill: "Dec 26, 27 & 29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
-        scheduleDetails: "Open Sat Dec 26 (11 AM–9 PM), Sun Dec 27 (11 AM–6 PM) & Tue Dec 29 (3–9 PM). Closed Mon Dec 28.",
-        locationAddress: "2400 S Jefferson Ave, St. Louis, MO 63104",
-        setting: "Indoor • Open-Concept Mystery Arena",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm"],
-        tips: "Ideal if you love tabletop mysteries and relaxed pacing without countdown stress."
-      },
-      {
-        id: 10,
-        title: "The Lemp Mansion Escape Room",
-        category: "Escape & Puzzles",
-        neighborhood: "Benton Park, St. Louis",
-        duration: "60 Minutes",
-        summary: "Private puzzle experience housed inside an atmospheric 1860s historic St. Louis mansion rather than a storefront.",
-        fullDescription: "Pairing authentic 19th-century mansion architecture in Benton Park with classic escape-room clue solving, this private experience offers a memorable historic setting right next to Soulard.",
-        highlights: [
-          "Set inside a genuine 1860s historic St. Louis mansion",
-          "Private group puzzle-solving experience",
-          "Minutes from Soulard dining and board game cafes"
-        ],
-        datePill: "Sat Dec 26 – Sun Dec 27",
-        availableDates: ["Dec 26", "Dec 27"],
-        scheduleDetails: "Typically scheduled Fri–Sun afternoons and evenings (target Dec 26–27 during our trip).",
-        locationAddress: "3322 DeMenil Pl, St. Louis, MO 63118",
-        setting: "Indoor • Historic 1860s Mansion",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "Advance Booking"],
-        tips: "Easy to pair with dinner or board games nearby in Soulard."
-      },
-
-      // 3. Board Games & Trivia (3)
-      {
-        id: 11,
-        title: "Pieces Board Game Bar & Restaurant",
-        category: "Board Games & Trivia",
-        neighborhood: "Soulard, St. Louis",
-        duration: "2–3 Hours",
-        summary: "Explore an 800+ board game library with on-staff game librarians to recommend titles and teach rules, plus comfort food and zero-proof drinks.",
-        fullDescription: "A beloved spot in historic Soulard for board game fans. Whether you want a quick party game or a deeper 4-player strategy title, on-staff game librarians recommend games and explain the rules while you enjoy comfort food, weekend brunch, or house-made zero-proof drinks.",
-        highlights: [
-          "Library of 800+ board and card games",
-          "On-staff game librarians recommend games and teach the rules",
-          "Comfort food menu, weekend brunch (Sat–Sun) & zero-proof craft drinks"
-        ],
-        datePill: "Dec 26, 27 & 29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
-        scheduleDetails: "Sat Dec 26 (10 AM–1 AM), Sun Dec 27 (10 AM–10 PM), Tue Dec 29 (4–10:30 PM). Closed Dec 25 & Mon Dec 28.",
-        locationAddress: "1535 S 8th St, St. Louis, MO 63104",
-        setting: "Indoor • Tabletop Cafe & Restaurant",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm"],
-        tips: "We can hop on their live Yelp waitlist before heading over on Saturday or Sunday."
-      },
-      {
-        id: 12,
-        title: "St. Louis Game Show",
-        category: "Board Games & Trivia",
-        neighborhood: "Soulard, St. Louis",
-        duration: "60 Minutes",
-        summary: "60-minute live-hosted TV-style game show arena with wheel spins, buzz-in podiums, dice rolls, and surprise mini-games.",
-        fullDescription: "Located inside St. Louis Escape in Soulard, a live emcee runs our group of four through authentic TV game-show rounds at real podiums—complete with wheel spins, trivia buzzers, and mini-games. Blacklight mini golf is also in the same building.",
-        highlights: [
-          "Live-hosted 60-minute TV game show studio with podiums and wheel spins",
-          "Buzz-in trivia, dice rolls, and surprise mini-games",
-          "Located right next to Pieces Board Game Bar in Soulard"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Regular bookings Sat–Sun (Dec 26–27); private group bookings available Mon–Tue (Dec 28–29).",
-        locationAddress: "1517 S 8th St, St. Louis, MO 63104",
-        setting: "Indoor • Live Game Show Studio",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "Advance Booking"],
-        tips: "Pairs effortlessly with Pieces Board Game Bar right down the block."
-      },
-      {
-        id: 13,
-        title: "Miniature Market Cave Springs Superstore",
-        category: "Board Games & Trivia",
-        neighborhood: "St. Peters (Bordering St. Charles)",
-        duration: "1–2 Hours",
-        summary: "Massive tabletop retail superstore with walls of board and card games plus open play tables to pick and test new games.",
-        fullDescription: "Just minutes from St. Charles, one of the largest tabletop superstores in the region features rows of board games, card games, and puzzles alongside open play tables where you can unbox and try out a new game right away.",
-        highlights: [
-          "Huge selection of board games, card games, and puzzles",
-          "Open play tables to test out a new game on-site",
-          "Easy daytime stop while we're in St. Charles"
-        ],
-        datePill: "Dec 26–29",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Open Mon–Sat 11:00 AM–10:00 PM, Sun 11:00 AM–6:00 PM (closed Dec 25; reduced hours Dec 24).",
-        locationAddress: "1077 Cave Springs Blvd, St. Peters, MO 63376",
-        setting: "Indoor • Tabletop Superstore & Play Space",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "St. Charles Area"],
-        tips: "Fun daytime stop to pick out a new game to play together back at the hotel or Airbnb."
-      },
-
-      // 4. Live Shows & Sports (5)
-      {
-        id: 14,
-        title: "The Great Gatsby at The Fabulous Fox",
-        category: "Live Shows & Sports",
+        title: "The Great Gatsby Touring Broadway Musical at The Fabulous Fox",
+        category: "Live Shows & Holiday Events",
         neighborhood: "Grand Center, St. Louis",
         duration: "2.5 Hours",
-        summary: "Touring Broadway Jazz Age musical inside a restored 1929 movie palace, plus Saturday morning behind-the-scenes architecture tours.",
-        fullDescription: "Experience a full-scale Broadway touring production set inside St. Louis's ornate Siamese-Byzantine theatre landmark. Performances run Dec 24 (1:00 PM) and Dec 26–29 (matinee and evening options), with guided architecture tours on Saturday Dec 26 at 10:00 & 10:30 AM.",
+        summary: "Reserved orchestra or mezzanine seats for the touring Jazz Age Broadway musical inside St. Louis's ornate 1929 movie palace.",
+        fullDescription: "Experience a full-scale touring Broadway production of The Great Gatsby inside The Fabulous Fox, a restored 1929 Siamese-Byzantine theatre landmark. Performances run Dec 24 (1:00 PM) and Dec 26–29 with matinee and evening showtimes.",
         highlights: [
-          "Touring Broadway musical production of The Great Gatsby",
-          "Ornate 1929 restored Siamese-Byzantine movie palace",
-          "Optional Saturday Dec 26 morning architecture tours (10:00 & 10:30 AM)"
+          "Full-scale touring Broadway musical production of The Great Gatsby",
+          "Ornate 1929 Siamese-Byzantine restored movie palace",
+          "Matinee and evening performances on Dec 24 and Dec 26–29"
         ],
         datePill: "Dec 24 & Dec 26–29",
         availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Thu Dec 24 (1:00 PM) & Sat Dec 26–Tue Dec 29 (matinee/evening; dark Dec 25).",
+        scheduleDetails: "Thu Dec 24 (1:00 PM) & Sat Dec 26–Tue Dec 29 (matinee & evening options; dark Dec 25).",
         locationAddress: "527 N Grand Blvd, St. Louis, MO 63103",
         setting: "Indoor • Historic Broadway Theatre",
-        tags: ["Indoor & Warm", "Advance Booking"],
-        tips: "Matinee or evening showtimes make it easy to plan around a great dinner."
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "Matinee or evening showtimes make it easy to pair with a special family dinner in Grand Center or the Central West End."
       },
       {
-        id: 15,
-        title: "Brian Regan at Helium Comedy Club",
-        category: "Live Shows & Sports",
+        id: 2,
+        title: "The Fabulous Fox Guided Architecture & Backstage Tour",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Grand Center, St. Louis",
+        duration: "90 Minutes",
+        summary: "Ticketed behind-the-scenes guided walking tour on Saturday, Dec 26 exploring the theatre's 1929 Siamese-Byzantine design, Mighty Wurlitzer organ, and backstage lore.",
+        fullDescription: "Step behind the velvet curtains on Saturday, December 26 (10:00 AM and 10:30 AM departures) for a docent-led tour highlighting the theatre's gilded domes, hand-stenciled ceilings, Mighty Wurlitzer organ, and celebrity dressing rooms.",
+        highlights: [
+          "Guided backstage and auditorium tour with dedicated theatre docents",
+          "Up-close look at the 1929 Siamese-Byzantine artistry and Mighty Wurlitzer organ",
+          "Morning tour slots leave the afternoon wide open for lunch and another outing"
+        ],
+        datePill: "Sat, Dec 26 • Morning",
+        availableDates: ["Dec 26"],
+        scheduleDetails: "Saturday, December 26 with 10:00 AM and 10:30 AM ticketed departures.",
+        locationAddress: "527 N Grand Blvd, St. Louis, MO 63103",
+        setting: "Indoor • Historic Theatre Landmark",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "Even if we see a show in town, this Saturday morning tour reveals details of the building you never see from your seats."
+      },
+      {
+        id: 3,
+        title: "Garden Glow at Missouri Botanical Garden",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Shaw Neighborhood, St. Louis",
+        duration: "1.5–2 Hours",
+        summary: "Timed-entry evening tickets to stroll beneath more than two million lights illuminating historic conservatories, fountains, and interactive displays.",
+        fullDescription: "Missouri Botanical Garden's signature ticketed winter exhibition transforms the historic grounds into a glowing evening trail with over two million lights, music-synchronized installations, fire pits, and seasonal cocoa.",
+        highlights: [
+          "Over two million lights and interactive botanical installations",
+          "Smooth, paved pathways comfortable for all four of us to walk together",
+          "Hot cocoa, seasonal drinks, and warm fire pits along the route"
+        ],
+        datePill: "Dec 26–29 • From 5 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 starting at 5:00 PM (closed Dec 24–25; timed-entry tickets).",
+        locationAddress: "4344 Shaw Blvd, St. Louis, MO 63110",
+        setting: "Outdoor • Paved Botanical Gardens",
+        tags: ["Advance Booking Recommended"],
+        tips: "Timed-entry evening tickets between Dec 26 and Dec 29 sell out early, so we'll book our entry window ahead."
+      },
+      {
+        id: 4,
+        title: "The Polar Express Train Ride at St. Louis Union Station",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Downtown St. Louis",
+        duration: "60–75 Minutes",
+        summary: "Evening ticketed holiday rail excursion departing from historic Union Station with hot cocoa, dancing chefs, caroling, and keepsake silver sleigh bells.",
+        fullDescription: "Board vintage passenger railcars at St. Louis Union Station for a theatrical evening train ride featuring hot chocolate, shortbread cookies, live performances by the Polar Express cast, and a keepsake sleigh bell.",
+        highlights: [
+          "Depart from the historic 1894 St. Louis Union Station rail terminal",
+          "Hot chocolate, cookies, live storytelling, and caroling onboard",
+          "First-class and coach seating options for groups of four"
+        ],
+        datePill: "Dec 26–29 • Evenings",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Evening departures running Dec 26–29 (closed Dec 25; timed rail tickets).",
+        locationAddress: "1820 Market St, St. Louis, MO 63103",
+        setting: "Indoor Railcar • Historic Train Terminal",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "First-class table seating puts all four of us around a shared table with ceramic keepsake mugs."
+      },
+      {
+        id: 5,
+        title: "St. Louis Wheel & St. Louis Aquarium Combo at Union Station",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Downtown St. Louis",
+        duration: "2.5–3 Hours",
+        summary: "Ride 200 feet above the skyline inside a private, climate-controlled gondola paired with timed-entry tickets to the indoor St. Louis Aquarium.",
+        fullDescription: "Inside the restored 1894 Union Station complex, combine an indoor journey through 44 aquatic habitats—including Shark Canyon and stingray touch pools—with a private enclosed, heated gondola flight on the 200-foot St. Louis Wheel.",
+        highlights: [
+          "Private enclosed, climate-controlled gondola on the 200-foot St. Louis Wheel",
+          "120,000-square-foot indoor St. Louis Aquarium with Shark Canyon and otters",
+          "Completely weather-proof downtown attraction complex"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Thu Dec 24 (reduced holiday hours) and daily Dec 26–29 (closed Dec 25).",
+        locationAddress: "201 S 18th St, St. Louis, MO 63103",
+        setting: "Indoor & Enclosed Gondolas • Union Station",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "Just two blocks from Enterprise Center—great to pair with the Sunday afternoon Blues game."
+      },
+      {
+        id: 6,
+        title: "St. Louis Blues vs. New York Rangers NHL Game at Enterprise Center",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Downtown St. Louis",
+        duration: "2.5–3 Hours",
+        summary: "Reserved lower-bowl or club-level tickets for an Original Six NHL showdown on Sunday, Dec 27 with a convenient 4:00 PM afternoon puck drop.",
+        fullDescription: "Cheer on the St. Louis Blues against the New York Rangers at Enterprise Center. The 4:00 PM Sunday start delivers full-throttle NHL hockey while leaving your evening open for a relaxed family dinner afterward.",
+        highlights: [
+          "Convenient Sunday, Dec 27 at 4:00 PM afternoon puck drop",
+          "High-energy NHL matchup against the New York Rangers",
+          "Indoor arena comfort with club and reserved seating options"
+        ],
+        datePill: "Sun, Dec 27 • 4:00 PM",
+        availableDates: ["Dec 27"],
+        scheduleDetails: "Sunday, December 27 at 4:00 PM.",
+        locationAddress: "1401 Clark Ave, St. Louis, MO 63103",
+        setting: "Indoor • NHL Arena",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "The 4:00 PM start wraps up right around dinner time—we can walk over to Union Station or head to dinner right afterward."
+      },
+      {
+        id: 7,
+        title: "The Gateway Arch Tram Ride to the Top",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Downtown St. Louis",
+        duration: "1.5–2 Hours",
+        summary: "Reserved tram tickets riding 630 feet to the top of the stainless-steel monument, with extended evening hours until 8:00 PM on Dec 26–29.",
+        fullDescription: "Step inside the unique tram pods for a four-minute ride to the observation deck 630 feet above the Mississippi River. Extended holiday hours from Dec 26 through Dec 29 (until 8:00 PM) let you ride up after dark to see the downtown skyline lit up.",
+        highlights: [
+          "Reserved tram journey 630 feet to the top observation windows",
+          "Extended post-Christmas evening hours until 8:00 PM (Dec 26–29)",
+          "Climate-controlled tram pods and indoor underground visitor center"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Thu Dec 24 (9:00 AM–4:00 PM) and Sat Dec 26–Tue Dec 29 (9:00 AM–8:00 PM); closed Dec 25.",
+        locationAddress: "11 N 4th St, St. Louis, MO 63102",
+        setting: "Indoor Tram & Observation Deck",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "Sunset or evening tram reservations between 4:30 PM and 7:00 PM give sweeping views of the lit skyline."
+      },
+      {
+        id: 8,
+        title: "A Charlie Brown Christmas: Live on Stage at Powell Hall",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Grand Center, St. Louis",
+        duration: "90 Minutes",
+        summary: "Reserved symphony-hall seats on Sunday, Dec 27 featuring live actors and a three-piece jazz trio performing Vince Guaraldi's iconic score.",
+        fullDescription: "Hosted inside renovated 1925 landmark Powell Hall at the Jack C. Taylor Music Center, this warm stage production brings the beloved holiday classic to life with a live jazz trio.",
+        highlights: [
+          "Live three-piece jazz band playing Vince Guaraldi's classic score",
+          "Experience the acoustics and gilded interior of renovated Powell Hall",
+          "Choice of 3:00 PM matinee or 7:00 PM evening performance on Sun Dec 27"
+        ],
+        datePill: "Sun, Dec 27 • 3 PM & 7 PM",
+        availableDates: ["Dec 27"],
+        scheduleDetails: "Sunday, December 27 with performances at 3:00 PM and 7:00 PM.",
+        locationAddress: "718 N Grand Blvd, St. Louis, MO 63103",
+        setting: "Indoor • Renovated Symphony Hall",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "The 3:00 PM matinee leaves the evening open for a leisurely dinner together."
+      },
+      {
+        id: 9,
+        title: "Wild Lights Evening Trail at Saint Louis Zoo",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Forest Park, St. Louis",
+        duration: "1.5 Hours",
+        summary: "Ticketed evening walk through over one million twinkling lights, oversized themed lantern displays, and warming firepits from 5:00 to 8:30 PM.",
+        fullDescription: "Stroll through Forest Park's illuminated zoo grounds during this after-hours ticketed light festival featuring glowing tunnels, themed animal light sculptures, and outdoor firepits.",
+        highlights: [
+          "Over one million twinkling lights and themed lantern installations",
+          "Outdoor firepits and seasonal treats along the walking trail",
+          "After-hours evening access in Forest Park"
+        ],
+        datePill: "Dec 26–29 • 5–8:30 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 8:30 PM, last entry 8:00 PM (closed Dec 24–25).",
+        locationAddress: "1 Government Dr, St. Louis, MO 63110",
+        setting: "Outdoor • Ticketed Evening Light Trail",
+        tags: ["Advance Booking Recommended"],
+        tips: "Timed-entry evening tickets between Dec 26 and Dec 29 fill up quickly, so we'll reserve our slot ahead."
+      },
+      {
+        id: 10,
+        title: "Winter Wonderland Drive-Through Light Experience at Tilles Park",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Ladue / Brentwood",
+        duration: "30–45 Minutes",
+        summary: "Ticketed vehicle pass to cruise through illuminated light tunnels and animated displays from the cozy warmth of the car, nightly 5:00–9:00 PM.",
+        fullDescription: "If late-December temperatures dip, all four of us can stay warm in one car while driving through over a million twinkling lights, illuminated arches, and animated holiday scenes.",
+        highlights: [
+          "Weather-proof drive-through light show from the warmth of the car",
+          "Over a million lights, glowing tunnels, and animated displays",
+          "Nightly hours from 5:00 PM to 9:00 PM on Dec 26–29"
+        ],
+        datePill: "Dec 26–29 • 5–9 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 9:00 PM (closed Dec 24–25).",
+        locationAddress: "9551 Litzsinger Rd, St. Louis, MO 63124",
+        setting: "In-Car Drive-Through • County Park",
+        tags: ["Indoor"],
+        tips: "Easy evening activity paired with hot cocoa to-go if we want a cozy, low-walking night."
+      },
+      {
+        id: 11,
+        title: "Holiday Lights Walk-Through & Private Lakeside Fire Pit at Grant's Farm",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "South St. Louis County",
+        duration: "1.5–2 Hours",
+        summary: "Ticketed tram ride into the illuminated estate, glowing light tunnels, up-close Clydesdale encounters, and a reserved private lakeside fire pit with s'mores.",
+        fullDescription: "Open nightly 5:00–10:00 PM on Dec 26–29, Grant's Farm combines a tram ride into the estate with walk-through light tunnels, Clydesdales in the Tiergarten, and a reservable private lakeside fire pit stocked with s'mores and hot chocolate.",
+        highlights: [
+          "Tram ride into the illuminated historic grounds and light tunnels",
+          "Up-close Clydesdale viewing in the Tiergarten",
+          "Reserved private lakeside fire pit with s'mores & hot cocoa"
+        ],
+        datePill: "Dec 26–29 • 5–10 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 10:00 PM, last entry 9:00 PM (closed Dec 24–25).",
+        locationAddress: "7385 Grant Rd, St. Louis, MO 63123",
+        setting: "Outdoor & Private Fire Pit • Historic Estate",
+        tags: ["Advance Booking Recommended"],
+        tips: "Booking a private lakeside fire pit gives all four of us a warm home base with s'mores."
+      },
+      {
+        id: 12,
+        title: "Winterfest Private Heated Igloo & Ice Skating Reservation at Kiener Plaza",
+        category: "Live Shows & Holiday Events",
+        neighborhood: "Downtown St. Louis",
+        duration: "1.5–2 Hours",
+        summary: "Reserve a private 90-minute heated igloo with skyline views alongside timed ice skating or group curling lanes in downtown St. Louis.",
+        fullDescription: "Kiener Plaza transforms into a downtown winter festival where we can reserve a private heated igloo for 90 minutes, lace up skates on the rink, or book a group curling lane with s'mores fire pits right beside the Arch.",
+        highlights: [
+          "Private 90-minute heated igloo reservation for our group of four",
+          "Reserved group curling lane or ice skating rink passes",
+          "S'mores kits and warm drinks with Gateway Arch views"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Thu Dec 24 (4:00–8:00 PM) and Sat Dec 26–Tue Dec 29 (12:00–8:00 PM; closed Dec 25).",
+        locationAddress: "500 Chestnut St, St. Louis, MO 63101",
+        setting: "Heated Private Igloo & Outdoor Rink",
+        tags: ["Advance Booking Recommended"],
+        tips: "Group curling lanes are super approachable for four adults even if nobody wants to ice skate."
+      },
+      {
+        id: 13,
+        title: "Brian Regan Live Stand-Up Comedy at Helium Comedy Club",
+        category: "Live Shows & Holiday Events",
         neighborhood: "Richmond Heights, St. Louis",
         duration: "90 Minutes",
-        summary: "Clean stand-up comedy headliner on Sunday, Dec 27 at 7:00 PM—an easy, zero-awkwardness night of laughs for the whole family.",
-        fullDescription: "One of the best-known clean stand-up comedians touring today performs at Helium Comedy Club inside the St. Louis Galleria, offering comfortable table seating and full food and drink service.",
+        summary: "Reserved table seating on Sunday, Dec 27 at 7:00 PM for one of the best-known clean stand-up comedians touring today.",
+        fullDescription: "Enjoy a zero-awkwardness night of laughs for the whole family as Brian Regan headlines Helium Comedy Club inside the St. Louis Galleria, complete with table seating and full dinner and drink service.",
         highlights: [
-          "Universally funny, clean stand-up comedy",
-          "Intimate club table seating with full food and drink service",
-          "Convenient central location at St. Louis Galleria"
+          "Universally funny, clean stand-up comedy headliner",
+          "Reserved club table seating with full food and drink service",
+          "Central location at St. Louis Galleria"
         ],
         datePill: "Sun, Dec 27 • 7:00 PM",
         availableDates: ["Dec 27"],
         scheduleDetails: "Sunday, December 27 at 7:00 PM.",
         locationAddress: "1151 St Louis Galleria St, St. Louis, MO 63117",
         setting: "Indoor • Comedy Club",
-        tags: ["Indoor & Warm", "Advance Booking"],
-        tips: "Arriving 45 minutes before showtime gets us great seats in our section."
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "Arriving 45 minutes early gets us prime table placement in our reserved section."
       },
       {
-        id: 16,
-        title: "El Monstero at The Pageant",
-        category: "Live Shows & Sports",
+        id: 14,
+        title: "El Monstero Theatrical Pink Floyd Concert at The Pageant (Reserved Balcony)",
+        category: "Live Shows & Holiday Events",
         neighborhood: "Delmar Loop, St. Louis",
         duration: "2.5–3 Hours",
-        summary: "Theatrical Pink Floyd tribute show on Saturday, Dec 26 at 8:00 PM with a full band, lasers, aerialists, and reserved balcony seating.",
-        fullDescription: "St. Louis's famous annual holiday-week rock production at The Pageant in the Delmar Loop, featuring a full band, dramatic lighting, lasers, aerialists, and pyrotechnics.",
+        summary: "Reserved tiered balcony seats on Saturday, Dec 26 at 8:00 PM for St. Louis's famous theatrical rock production with lasers and aerialists.",
+        fullDescription: "St. Louis's annual holiday-week concert tradition at The Pageant in the Delmar Loop, featuring a full band, dramatic lighting, lasers, aerialists, and pyrotechnics—experienced from reserved seated balcony spots.",
         highlights: [
-          "Theatrical live tribute with full band, lasers, and aerialists",
-          "Tiered reserved balcony seating with great sightlines",
+          "Reserved tiered balcony seats with clear sightlines and no standing required",
+          "Full theatrical band production with lasers, aerialists, and stage effects",
           "Right in the heart of the Delmar Loop"
         ],
         datePill: "Sat, Dec 26 • 8:00 PM",
@@ -1228,189 +1182,298 @@
         scheduleDetails: "Saturday, December 26 at 8:00 PM.",
         locationAddress: "6161 Delmar Blvd, St. Louis, MO 63112",
         setting: "Indoor • Concert Venue",
-        tags: ["Indoor & Warm", "Advance Booking"],
-        tips: "We'll grab reserved seats in the tiered balcony so everyone can sit comfortably with clear views."
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "We'll book reserved seats in the tiered balcony so everyone has comfortable seating."
+      },
+
+      // =====================================================================
+      // 2. HANDS-ON MAKER & CULINARY WORKSHOPS (6)
+      // =====================================================================
+      {
+        id: 15,
+        title: "Third Degree Glass Factory Private Hot-Shop Glassblowing Workshop",
+        category: "Hands-On Maker & Culinary Workshops",
+        neighborhood: "Delmar Loop / Central West End",
+        duration: "2.5 Hours",
+        summary: "Private 2.5-hour furnace glassblowing session for four where each person gathers, colors, and shapes molten glass with a master artist.",
+        fullDescription: "Step into the working hot shop at Third Degree Glass Factory for a private group workshop tailored to four people. Working side-by-side with resident glassblowers, everyone shapes custom ornaments, drinking tumblers, or paperweights.",
+        highlights: [
+          "Private 2.5-hour hot-shop instruction exclusively for our group of four",
+          "Shape molten glass at the glory hole with a dedicated glass artist",
+          "7-day kiln annealing with shipping available so pieces arrive safely home"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Available Dec 26–29 by private advance reservation (closed Dec 24–25).",
+        locationAddress: "5200 Delmar Blvd, St. Louis, MO 63108",
+        setting: "Indoor • Working Glass Hot Shop",
+        tags: ["Hands-On Maker", "Indoor", "Advance Booking Recommended"],
+        tips: "Finished pieces need 7 days in the annealing kiln to cool slowly—we'll arrange studio shipping so your creations arrive home safely."
+      },
+      {
+        id: 16,
+        title: "Third Degree Glass Factory Private Kiln-Fused Glass Workshop",
+        category: "Hands-On Maker & Culinary Workshops",
+        neighborhood: "Delmar Loop / Central West End",
+        duration: "2 Hours",
+        summary: "Private 2-hour kiln-glass design workshop where our group arranges vibrant colored glass pieces into custom dishes, platters, or a collaborative tile quilt.",
+        fullDescription: "Prefer table-top design over furnace heat? In this private 2-hour kiln-fused workshop at Third Degree Glass Factory, everyone cuts and layers colorful sheet glass, frit, and stringers to create custom platters, sun-catchers, or a collaborative family glass quilt.",
+        highlights: [
+          "Private 2-hour studio session for four at shared design tables",
+          "Create individual fused-glass dishes, sun-catchers, or a group tile quilt",
+          "Kiln-fired by studio technicians and shipped home after firing"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Available Dec 26–29 by private advance reservation (closed Dec 24–25).",
+        locationAddress: "5200 Delmar Blvd, St. Louis, MO 63108",
+        setting: "Indoor • Kiln Glass Studio",
+        tags: ["Hands-On Maker", "Indoor", "Advance Booking Recommended"],
+        tips: "A calmer, detail-oriented alternative to furnace glassblowing with equally stunning keepsakes."
       },
       {
         id: 17,
-        title: "A Charlie Brown Christmas: Live on Stage",
-        category: "Live Shows & Sports",
-        neighborhood: "Grand Center (Powell Hall)",
-        duration: "90 Minutes",
-        summary: "Live actors perform the classic holiday story accompanied by a live three-piece jazz trio playing Vince Guaraldi's iconic score on Dec 27.",
-        fullDescription: "Hosted inside newly renovated 1925 symphony landmark Powell Hall at the Jack C. Taylor Music Center, this warm stage production pairs nostalgic holiday storytelling with a live jazz trio.",
+        title: "Kitchen Social Hands-On Holiday Cooking Class",
+        category: "Hands-On Maker & Culinary Workshops",
+        neighborhood: "Chesterfield (Midway to St. Charles)",
+        duration: "2.5 Hours",
+        summary: "Chef-led cooking sessions on Saturday, Dec 26 ('La Dolce Vita Lunch' or 'Filet, Lobster & Stout') where everyone cooks and dines together.",
+        fullDescription: "Located in Chesterfield midway between St. Louis and St. Charles, Kitchen Social hosts interactive culinary workshops with confirmed Saturday, December 26 sessions: 'La Dolce Vita Lunch' (11:00 AM–1:30 PM) and 'Filet, Lobster & Stout' (6:30 PM–9:00 PM).",
         highlights: [
-          "Live three-piece jazz trio playing Vince Guaraldi's iconic score",
-          "Experience the acoustics and beauty of renovated Powell Hall",
-          "Choice of 3:00 PM matinee or 7:00 PM evening show on Sun Dec 27"
+          "Confirmed Sat Dec 26 sessions: La Dolce Vita Lunch & Filet, Lobster & Stout",
+          "Collaborative prep and cooking at shared stations with chef guidance",
+          "Sit-down multi-course meal together afterward"
         ],
-        datePill: "Sun, Dec 27 • 3 PM & 7 PM",
-        availableDates: ["Dec 27"],
-        scheduleDetails: "Sunday, December 27 with performances at 3:00 PM and 7:00 PM.",
-        locationAddress: "718 N Grand Blvd, St. Louis, MO 63103",
-        setting: "Indoor • Renovated Symphony Hall",
-        tags: ["Indoor & Warm", "Advance Booking"],
-        tips: "The 3:00 PM matinee leaves the evening wide open for a relaxed family dinner."
+        datePill: "Sat, Dec 26",
+        availableDates: ["Dec 26"],
+        scheduleDetails: "Sat, Dec 26: 11:00 AM–1:30 PM (Lunch) & 6:30 PM–9:00 PM (Dinner).",
+        locationAddress: "17049 N Outer 40 Rd, Chesterfield, MO 63005",
+        setting: "Indoor • Teaching Kitchen",
+        tags: ["Hands-On Maker", "Indoor", "Advance Booking Recommended"],
+        tips: "Saturday holiday-week seats fill early, so let us know if either the lunch or dinner menu looks delicious."
       },
       {
         id: 18,
-        title: "St. Louis Blues vs. New York Rangers",
-        category: "Live Shows & Sports",
-        neighborhood: "Downtown St. Louis (Enterprise Center)",
-        duration: "2.5–3 Hours",
-        summary: "Catch an NHL Original Six matchup with a convenient Sunday, Dec 27 at 4:00 PM afternoon puck drop.",
-        fullDescription: "Watch the St. Louis Blues face off against the New York Rangers at Enterprise Center. The 4:00 PM afternoon start makes it easy to enjoy live NHL action while leaving the evening open for dinner.",
+        title: "The Candle Fusion Studio Custom Scent-Blending & Candle Pouring",
+        category: "Hands-On Maker & Culinary Workshops",
+        neighborhood: "City Foundry STL & Chesterfield",
+        duration: "60 Mins + Cooling",
+        summary: "Reserved seats at the candle bar to blend custom fragrances from 100+ scent oils—from campfire and leather to spiced vanilla—and hand-pour soy candles.",
+        fullDescription: "Available at City Foundry STL in Midtown and The District in Chesterfield, this interactive candle bar guides all four of us through testing over 100 fragrance oils to invent a signature scent blend and pour custom soy candles.",
         highlights: [
-          "Convenient Sunday 4:00 PM afternoon puck drop",
-          "Exciting NHL matchup against the New York Rangers",
-          "Just blocks from St. Louis Union Station"
+          "Test and blend from more than 100 distinct fragrance oils",
+          "Hand-pour custom natural soy candles or room sprays",
+          "Steps from City Foundry Food Hall or Chesterfield dining while candles set"
         ],
-        datePill: "Sun, Dec 27 • 4:00 PM",
-        availableDates: ["Dec 27"],
-        scheduleDetails: "Sunday, December 27 at 4:00 PM.",
-        locationAddress: "1401 Clark Ave, St. Louis, MO 63103",
-        setting: "Indoor • NHL Arena",
-        tags: ["Indoor & Warm", "Advance Booking"],
-        tips: "Easy to combine with a visit to St. Louis Union Station right down the street."
+        datePill: "Sat Dec 26 – Sun Dec 27",
+        availableDates: ["Dec 26", "Dec 27"],
+        scheduleDetails: "Open Sat, Dec 26 & Sun, Dec 27 (closed Mondays & Tuesdays, including Dec 28–29).",
+        locationAddress: "3730 Foundry Way, St. Louis, MO 63110 & Chesterfield",
+        setting: "Indoor • Fragrance & Pouring Bar",
+        tags: ["Hands-On Maker", "Indoor", "Advance Booking Recommended"],
+        tips: "Candles take about two hours to cool—pour first, then enjoy lunch or dinner next door before picking them up."
       },
-
-      // 5. Holiday Lights (6)
       {
         id: 19,
-        title: "St. Charles Christmas Traditions",
-        category: "Holiday Lights",
-        neighborhood: "St. Charles Historic District",
-        duration: "1.5–2 Hours",
-        summary: "Closing day on Thursday, Dec 24 featuring costumed Victorian carolers, historical characters, roasted chestnuts, and riverfront shops.",
-        fullDescription: "Brick-lined Main Street comes alive with Victorian carolers, historical holiday characters, outdoor roasted chestnut vendors, and festive independent storefronts on Christmas Eve.",
+        title: "Drip Team Prints Electric Rug-Tufting Workshop",
+        category: "Hands-On Maker & Culinary Workshops",
+        neighborhood: "South St. Louis",
+        duration: "2.5–3 Hours",
+        summary: "Reserved studio frames where each person uses an electric tufting gun to punch colorful yarn into a stretched backing and craft a custom rug.",
+        fullDescription: "A tactile fiber-arts studio experience in South St. Louis. Instructors walk beginners through projecting an outline, operating the electric tufting gun, and finishing the backing so everyone leaves with a custom tufted rug or wall hanging.",
         highlights: [
-          "Costumed Victorian carolers and historical holiday characters",
-          "Roasted chestnuts and warm seasonal drinks outdoors",
-          "Easy, flat walking along brick-lined riverfront streets"
+          "Beginner-friendly instruction using electric tufting guns",
+          "Wide palette of yarn colors and custom outline projection",
+          "Take home a finished custom rug or textured wall hanging"
         ],
-        datePill: "Thu, Dec 24 • Daytime",
-        availableDates: ["Dec 24"],
-        scheduleDetails: "Thursday, December 24 (closing day of the festival; best visited earlier in the afternoon).",
-        locationAddress: "S Main St, St. Charles, MO 63301",
-        setting: "Outdoor • Brick Historic Main Street",
-        tags: ["St. Charles Area"],
-        tips: "Great daytime outing on Christmas Eve before shops close up for the holiday."
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Sessions available Dec 26–29; advance reservation required to prep frames.",
+        locationAddress: "South St. Louis, MO",
+        setting: "Indoor • Fiber Art Studio",
+        tags: ["Hands-On Maker", "Indoor", "Advance Booking Recommended"],
+        tips: "Choosing bold geometric shapes, motifs, or initials ahead of time gives plenty of time to tuft and shear."
       },
       {
         id: 20,
-        title: "Missouri Botanical Garden — Garden Glow",
-        category: "Holiday Lights",
-        neighborhood: "Shaw Neighborhood, St. Louis",
-        duration: "1.5–2 Hours",
-        summary: "Over two million lights illuminating historic conservatories and paved walking paths nightly from 5:00 PM on Dec 26–29.",
-        fullDescription: "One of St. Louis's signature winter traditions, transforming the Missouri Botanical Garden into a glowing evening stroll with interactive light displays, fire pits, and hot cocoa.",
+        title: "Woodcraft of St. Louis Beginner Woodworking & Lathe Turning Class",
+        category: "Hands-On Maker & Culinary Workshops",
+        neighborhood: "Maryland Heights (Off I-270)",
+        duration: "2.5–3 Hours",
+        summary: "Small-group workshop class where beginners shape custom hardwood bowls, turned pens, or cutting boards on wood lathes and shop tools.",
+        fullDescription: "Located off I-270 in Maryland Heights between St. Louis and St. Charles, Woodcraft's teaching shop offers hands-on instruction with wood lathes and shop tools for crafting practical hardwood keepsakes.",
         highlights: [
-          "Over two million lights and interactive displays",
-          "Smooth, paved paths easy for all four of us to walk at our own pace",
-          "Hot cocoa and seasonal treats along the route"
+          "Hands-on guidance with wood lathes and woodworking tools",
+          "Beginner-paced small-group workshop format",
+          "Craft custom hardwood bowls, pens, or cutting boards"
         ],
-        datePill: "Dec 26–29 • From 5 PM",
+        datePill: "Dec 26–29",
         availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Nightly Dec 26–29 starting at 5:00 PM (closed Dec 24–25; timed entry).",
-        locationAddress: "4344 Shaw Blvd, St. Louis, MO 63110",
-        setting: "Outdoor • Paved Botanical Gardens",
-        tags: ["Advance Booking"],
-        tips: "Timed-entry evening slots between Dec 26 and Dec 29 book up quickly, so we'll reserve ahead."
+        scheduleDetails: "Holiday-week workshop slots Dec 26–29 (closed Dec 25); advance booking required.",
+        locationAddress: "2077 Congressional Dr, St. Louis, MO 63146",
+        setting: "Indoor • Woodshop Classroom",
+        tags: ["Hands-On Maker", "Indoor", "Advance Booking Recommended"],
+        tips: "Awesome pick if anyone enjoys working with wood—we'll reserve four spots in a small-group session."
       },
+
+      // =====================================================================
+      // 3. ESCAPE ROOMS, GAME SHOWS & INTERACTIVE ADVENTURES (10)
+      // =====================================================================
       {
         id: 21,
-        title: "Holiday Lights Walk-Through at Grant's Farm",
-        category: "Holiday Lights",
-        neighborhood: "South St. Louis County",
-        duration: "1.5–2 Hours",
-        summary: "Ride a tram into the illuminated estate, walk through light tunnels, see Clydesdales up close, and cozy up by private lakeside fire pits.",
-        fullDescription: "Open nightly 5:00–10:00 PM on Dec 26–29, Grant's Farm combines a tram ride into the estate with illuminated walking tunnels, Clydesdale encounters in the Tiergarten, and reservable private lakeside fire pits with s'mores and hot chocolate.",
+        title: "St. Louis Game Show Live Arena Experience",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "Soulard, St. Louis",
+        duration: "60 Minutes",
+        summary: "60-minute live-hosted TV-style game show arena for our group of four with wheel spins, podium buzz-in trivia, dice rolls, and surprise mini-games.",
+        fullDescription: "Located inside St. Louis Escape in Soulard, a live emcee runs our group of four through authentic TV game-show rounds at real podiums—complete with wheel spins, trivia buzzers, and mini-games. Blacklight mini golf is also in the same complex.",
         highlights: [
-          "Tram ride into the illuminated historic grounds",
-          "Walk-through light tunnels and up-close Clydesdale viewing",
-          "Reservable private lakeside fire pits with s'mores & hot cocoa"
+          "Live-hosted 60-minute TV game show studio with podiums and wheel spins",
+          "Buzz-in trivia, dice rolls, and fast-paced mini-games",
+          "Located right down the block from Pieces Board Game Bar in Soulard"
         ],
-        datePill: "Dec 26–29 • 5–10 PM",
+        datePill: "Dec 26–29",
         availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 10:00 PM, last entry 9:00 PM (closed Dec 24–25).",
-        locationAddress: "7385 Grant Rd, St. Louis, MO 63123",
-        setting: "Outdoor • Historic Estate & Tram",
-        tags: ["Advance Booking"],
-        tips: "Reserving a private lakeside fire pit gives us a warm home base with s'mores."
+        scheduleDetails: "Regular bookings Sat–Sun (Dec 26–27); private group bookings Mon–Tue (Dec 28–29).",
+        locationAddress: "1517 S 8th St, St. Louis, MO 63104",
+        setting: "Indoor • Live Game Show Studio",
+        tags: ["Board Game / Puzzle Vibe", "Indoor", "Advance Booking Recommended"],
+        tips: "Pairs effortlessly with Pieces Board Game Bar just a two-minute walk away in Soulard."
       },
       {
         id: 22,
-        title: "Winterfest at Kiener Plaza Park",
-        category: "Holiday Lights",
-        neighborhood: "Downtown St. Louis",
-        duration: "1.5–2 Hours",
-        summary: "Outdoor ice skating, group curling lanes, s'mores fire pits, and reservable private heated igloos in downtown St. Louis.",
-        fullDescription: "Kiener Plaza transforms into a downtown winter festival with ice skating, group curling lanes, fire pits, and private heated igloos—open Dec 24 (4:00–8:00 PM) and Dec 26–29 (12:00–8:00 PM).",
+        title: "AMPLFY Games Interactive RFID Challenge Arena",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "St. Charles",
+        duration: "60, 90, or 120 Mins",
+        summary: "Live RFID-wristband challenge arena built specifically for teams of 2–4 moving between fast-paced physical, mental, and skill challenge rooms.",
+        fullDescription: "Sister venue to Deadlock Escape in St. Charles, AMPLFY Games replaces a single locked room with an arena of fast-paced challenge rooms. Wearing RFID wristbands, our team of four chooses 60, 90, or 120 minutes to crack patterns, test coordination, and rack up high scores.",
         highlights: [
-          "Group curling lanes—low-pressure fun for four adults",
-          "Reservable private heated igloos for 90 minutes",
-          "Outdoor s'mores fire pits with skyline views"
+          "Built specifically for teams of 2 to 4 players",
+          "RFID wristbands track progress across dozens of challenge rooms",
+          "Mix of logic puzzles, coordination games, and skill rooms"
         ],
         datePill: "Dec 24 & Dec 26–29",
         availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Open Dec 24 (4:00–8:00 PM) and Dec 26–29 (12:00–8:00 PM; closed Dec 25).",
-        locationAddress: "500 Chestnut St, St. Louis, MO 63101",
-        setting: "Outdoor & Heated Igloos • Downtown Plaza",
-        tags: ["Advance Booking"],
-        tips: "We can reserve a private heated igloo or a curling lane ahead of time."
+        scheduleDetails: "Open Thu Dec 24 (reduced holiday hours) and daily Dec 26–29 (closed Dec 25).",
+        locationAddress: "St. Charles, MO",
+        setting: "Indoor • Interactive Challenge Arena",
+        tags: ["Board Game / Puzzle Vibe", "Indoor", "Advance Booking Recommended", "St. Charles Area"],
+        tips: "Wear comfortable sneakers—some rooms blend light physical coordination with pattern and logic puzzles."
       },
       {
         id: 23,
-        title: "Saint Louis Zoo Wild Lights",
-        category: "Holiday Lights",
-        neighborhood: "Forest Park, St. Louis",
-        duration: "1.5 Hours",
-        summary: "Evening walk through over one million twinkling lights, themed lantern displays, and warming firepits from 5:00 to 8:30 PM on Dec 26–29.",
-        fullDescription: "Stroll through Forest Park's illuminated zoo grounds featuring glowing tunnels, oversized themed light displays, and outdoor firepits.",
+        title: "Mastermind Room Escape — 2026 Holiday Escape Rooms",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "St. Charles & Downtown STL Pop-Up",
+        duration: "60 Minutes",
+        summary: "Private 60-minute holiday puzzle rooms: 'Christmas Vacation', 'Home Alone', 'Elf Escape', and 'Save the Mean One'.",
+        fullDescription: "Featuring four festive 2026 holiday escape rooms across St. Charles and Downtown St. Louis, every experience is 100% private to our group of four and focuses on clever puzzles rather than scares.",
         highlights: [
-          "Over one million twinkling lights and themed displays",
-          "Outdoor firepits and seasonal snacks along the trail",
-          "Relaxed evening walk in Forest Park"
+          "Four holiday themes: Christmas Vacation, Home Alone, Elf Escape & Save the Mean One",
+          "100% private room booking for our group of four",
+          "Non-scary, puzzle-focused room designs"
         ],
-        datePill: "Dec 26–29 • 5–8:30 PM",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 8:30 PM, last entry 8:00 PM (closed Dec 24–25).",
-        locationAddress: "1 Government Dr, St. Louis, MO 63110",
-        setting: "Outdoor • Forest Park Grounds",
-        tags: ["Advance Booking"],
-        tips: "Timed-entry evening tickets between Dec 26 and Dec 29 tend to fill up fast."
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Open Sat Dec 26, Sun Dec 27 & Tue Dec 29 (closed Mon Dec 28 & Christmas Day).",
+        locationAddress: "St. Charles & Downtown St. Louis Locations",
+        setting: "Indoor • Private Escape Rooms",
+        tags: ["Board Game / Puzzle Vibe", "Indoor", "Advance Booking Recommended", "St. Charles Area"],
+        tips: "'Home Alone' (medium-to-advanced) and the new 'Christmas Vacation' room (medium) are standout picks for four adults."
       },
       {
         id: 24,
-        title: "Winter Wonderland at Tilles Park",
-        category: "Holiday Lights",
-        neighborhood: "Ladue / Brentwood",
-        duration: "30–45 Minutes",
-        summary: "Cozy drive-through holiday light tunnels and animated displays enjoyed from the warmth of the car, nightly 5:00–9:00 PM on Dec 26–29.",
-        fullDescription: "If late-December temperatures drop, all four of us can stay warm and cozy in one car while cruising through illuminated light tunnels and festive displays.",
+        title: "Deadlock Escape High-Production Private Escape Room",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "St. Charles & St. Louis",
+        duration: "60 Minutes",
+        summary: "Theatrical multi-room mystery and adventure escape rooms featuring hidden passages, trap doors, and tactile mechanical puzzles.",
+        fullDescription: "Known locally for immersive set builds and non-horror adventure storylines, Deadlock Escape puts teams of four inside multi-chamber adventures where solving tactile mechanisms physically opens hidden passages.",
         highlights: [
-          "100% weather-proof drive-through light show",
-          "Over a million lights and animated holiday scenes",
-          "No advance reservations required"
+          "High-production theatrical sets with hidden passages and trap doors",
+          "Tactile, mechanical puzzles rather than standard padlocks",
+          "Private room guarantee for our group of four"
         ],
-        datePill: "Dec 26–29 • 5–9 PM",
+        datePill: "Dec 26–29",
         availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 9:00 PM (closed Dec 24–25).",
-        locationAddress: "9551 Litzsinger Rd, St. Louis, MO 63124",
-        setting: "In-Car Drive-Through • County Park",
-        tags: ["Indoor & Warm"],
-        tips: "Easy spontaneous evening drive with hot cocoa to-go."
+        scheduleDetails: "Open daily Dec 26–29; private time slots booked online in advance.",
+        locationAddress: "St. Charles & St. Louis, MO",
+        setting: "Indoor • Multi-Room Escape Experience",
+        tags: ["Board Game / Puzzle Vibe", "Indoor", "Advance Booking Recommended", "St. Charles Area"],
+        tips: "Every reservation is automatically private, so it will just be the four of us."
       },
-
-      // 6. Interactive Outings (6)
       {
         id: 25,
-        title: "Puttshack High-Tech Mini Golf",
-        category: "Interactive Outings",
+        title: "The Lemp Mansion Historic Escape Room Experience",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "Benton Park, St. Louis",
+        duration: "60 Minutes",
+        summary: "Private puzzle experience housed inside an atmospheric 1860s historic St. Louis mansion rather than a storefront.",
+        fullDescription: "Pairing authentic 19th-century mansion architecture in Benton Park with classic escape-room clue solving, this private experience offers an unforgettable historic setting right next to Soulard.",
+        highlights: [
+          "Set inside a genuine 1860s historic St. Louis mansion",
+          "Private group puzzle-solving experience for four",
+          "Minutes from Soulard dining and board game cafes"
+        ],
+        datePill: "Sat Dec 26 – Sun Dec 27",
+        availableDates: ["Dec 26", "Dec 27"],
+        scheduleDetails: "Scheduled Fri–Sun afternoons and evenings (target Sat Dec 26–Sun Dec 27 during our trip).",
+        locationAddress: "3322 DeMenil Pl, St. Louis, MO 63118",
+        setting: "Indoor • Historic 1860s Mansion",
+        tags: ["Board Game / Puzzle Vibe", "Indoor", "Advance Booking Recommended"],
+        tips: "Easy to combine with dinner or board games nearby in Soulard."
+      },
+      {
+        id: 26,
+        title: "Adventures of Intrigue Open-Concept Story Mystery Quest",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "South St. Louis",
+        duration: "60–90 Mins (At Your Pace)",
+        summary: "Ticketed 9,500-square-foot life-sized tabletop mystery across themed sets with no locked doors or stressful countdown timers.",
+        fullDescription: "Designed for people who love board games and storytelling without the pressure of a ticking clock, Adventures of Intrigue lets your group wander through interconnected rooms gathering clues and solving tactile mysteries at your own pace.",
+        highlights: [
+          "No locked doors and no stressful 60-minute countdown timer",
+          "9,500 sq ft of interconnected storybook, detective, and winter holiday quests",
+          "Feels like stepping directly inside a life-sized board game"
+        ],
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Open Sat Dec 26 (11 AM–9 PM), Sun Dec 27 (11 AM–6 PM) & Tue Dec 29 (3–9 PM). Closed Mon Dec 28.",
+        locationAddress: "2400 S Jefferson Ave, St. Louis, MO 63104",
+        setting: "Indoor • Open-Concept Mystery Arena",
+        tags: ["Board Game / Puzzle Vibe", "Indoor"],
+        tips: "Ideal if you love tabletop mysteries and relaxed pacing without countdown stress."
+      },
+      {
+        id: 27,
+        title: "Pieces Board Game Bar & Restaurant — Full Game Library & Dining Experience",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
+        neighborhood: "Soulard, St. Louis",
+        duration: "2–3 Hours",
+        summary: "Table pass to an 800+ board game library with on-staff game librarians to recommend titles and teach rules, paired with comfort food and craft drinks.",
+        fullDescription: "A beloved destination in historic Soulard for board game lovers. Whether you want a quick party game or a deeper 4-player strategy title, on-staff game librarians recommend games and explain the rules while you enjoy comfort food, weekend brunch, or house-made zero-proof drinks.",
+        highlights: [
+          "Full access to a curated library of 800+ board and card games",
+          "On-staff game librarians recommend 4-player games and teach the rules",
+          "Comfort food menu, weekend brunch (Sat–Sun) & craft zero-proof drinks"
+        ],
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Sat Dec 26 (10 AM–1 AM), Sun Dec 27 (10 AM–10 PM), Tue Dec 29 (4–10:30 PM). Closed Dec 25 & Mon Dec 28.",
+        locationAddress: "1535 S 8th St, St. Louis, MO 63104",
+        setting: "Indoor • Tabletop Cafe & Restaurant",
+        tags: ["Board Game / Puzzle Vibe", "Indoor"],
+        tips: "We'll join their live Yelp waitlist before heading over on Saturday or Sunday."
+      },
+      {
+        id: 28,
+        title: "Puttshack High-Tech Sensor Mini Golf & Dining",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
         neighborhood: "Midtown St. Louis (City Foundry)",
         duration: "60–90 Minutes",
-        summary: "Sensor-tracked indoor mini golf across four 9-hole courses with automatic trick-shot and trivia scoring, shareable plates, and mocktails.",
-        fullDescription: "Located at City Foundry STL in Midtown, Puttshack uses sensor-tracked golf balls that automatically score trick shots, bonus targets, and trivia points across four themed 9-hole courses.",
+        summary: "Reserved tee times for sensor-tracked indoor mini golf across four 9-hole courses with automatic trick-shot and trivia scoring, shareable plates, and mocktails.",
+        fullDescription: "Located at City Foundry STL in Midtown, Puttshack uses sensor-tracked golf balls that automatically score trick shots, bonus targets, and trivia points across four themed 9-hole courses—paired with table dining and craft drinks.",
         highlights: [
           "Trackable smart balls auto-score trick shots and trivia bonuses",
           "Four distinct themed 9-hole indoor courses",
@@ -1421,19 +1484,19 @@
         scheduleDetails: "Open Thu Dec 24 (until 5:00 PM) and daily Dec 26–29 (closed Dec 25).",
         locationAddress: "3730 Foundry Way, St. Louis, MO 63110",
         setting: "Indoor • High-Tech Mini Golf & Lounge",
-        tags: ["Board Game / Puzzle Vibe", "Indoor & Warm", "Advance Booking"],
-        tips: "Shares the City Foundry complex with The Candle Fusion Studio and the Food Hall."
+        tags: ["Board Game / Puzzle Vibe", "Indoor", "Advance Booking Recommended"],
+        tips: "Located right beside The Candle Fusion Studio in Midtown for an easy two-activity afternoon."
       },
       {
-        id: 26,
-        title: "Topgolf Climate-Controlled Bays",
-        category: "Interactive Outings",
+        id: 29,
+        title: "Topgolf Climate-Controlled Heated Bay & Interactive Games",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
         neighborhood: "Chesterfield (Near St. Charles)",
         duration: "2 Hours",
-        summary: "Heated private hitting bays with microchipped ball target games like Angry Birds and TopPressure that keep everyone evenly matched.",
-        fullDescription: "Just 15 minutes south of St. Charles, Topgolf's climate-controlled, heated hitting bays keep everyone warm while interactive target games make it fun for both casual players and experienced golfers.",
+        summary: "Reserved heated private hitting bay with microchipped ball target games like Angry Birds and TopPressure that keep everyone evenly matched.",
+        fullDescription: "Just 15 minutes south of St. Charles, Topgolf's climate-controlled, heated hitting bays keep everyone warm while interactive target games make it fun for both casual players and experienced golfers, with food and drinks served right to our bay.",
         highlights: [
-          "Climate-controlled, heated private bays for up to six guests",
+          "Climate-controlled, heated private bay reserved for our group of four",
           "Interactive target games (Angry Birds, TopPressure) suit every skill level",
           "Full food and drink service delivered right to our bay"
         ],
@@ -1442,867 +1505,52 @@
         scheduleDetails: "Open daily from 10:00 AM into the late evening on Dec 24 and Dec 26–29 (closed Dec 25).",
         locationAddress: "16851 N Outer 40 Rd, Chesterfield, MO 63005",
         setting: "Heated Covered Bays • Social Range",
-        tags: ["Indoor & Warm", "Advance Booking", "St. Charles Area"],
-        tips: "Very convenient if we're staying or spending the day near St. Charles."
-      },
-      {
-        id: 27,
-        title: "Amp Up Action Park",
-        category: "Interactive Outings",
-        neighborhood: "Town and Country (I-64 Corridor)",
-        duration: "1.5–2 Hours",
-        summary: "Indoor multi-level electric pro go-karts, elevated ropes/ninja course, laser tag, and private axe-throwing lanes under one roof.",
-        fullDescription: "Sitting right along the I-64 corridor between St. Louis and St. Charles, Amp Up Action Park lets everyone pick their favorite indoor thrill—from electric go-karts and laser tag to private axe-throwing lanes.",
-        highlights: [
-          "Multi-level indoor electric pro go-karts and laser tag",
-          "Elevated indoor ropes course and private axe-throwing lanes",
-          "Flexible pick-and-choose format so everyone does what they enjoy"
-        ],
-        datePill: "Dec 26–28",
-        availableDates: ["Dec 26", "Dec 27", "Dec 28"],
-        scheduleDetails: "Open Sat Dec 26 (10 AM–12 AM), Sun Dec 27 (11 AM–9 PM) & Mon Dec 28 (4–9 PM). Closed Tue Dec 29 & Dec 25.",
-        locationAddress: "13901 Manchester Rd, Town and Country, MO 63011",
-        setting: "Indoor • Multi-Attraction Action Park",
-        tags: ["Indoor & Warm"],
-        tips: "Note that Amp Up is closed on Tuesdays (Dec 29), so Dec 26–28 is the sweet spot."
-      },
-      {
-        id: 28,
-        title: "City Foundry STL Food Hall & Alamo Drafthouse",
-        category: "Interactive Outings",
-        neighborhood: "Midtown St. Louis",
-        duration: "1.5–3 Hours",
-        summary: "Nearly two dozen independent kitchens inside a restored 1929 foundry complex, paired with a reserved-recliner cinema.",
-        fullDescription: "No need to debate where to eat—City Foundry's lively food hall gathers nearly twenty independent kitchens under one roof, right alongside an Alamo Drafthouse Cinema screening classic winter films with seatside service.",
-        highlights: [
-          "Nearly two dozen independent kitchens under one roof",
-          "Alamo Drafthouse Cinema with reserved reclining seats",
-          "Same complex as Puttshack and The Candle Fusion Studio"
-        ],
-        datePill: "Dec 24 & Dec 26–29",
-        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Open Dec 24 (reduced holiday hours) and daily Dec 26–29 (closed Dec 25).",
-        locationAddress: "3730 Foundry Way, St. Louis, MO 63110",
-        setting: "Indoor • Food Hall & Cinema",
-        tags: ["Indoor & Warm"],
-        tips: "Perfect anchor stop in Midtown to combine lunch or dinner with mini golf or candle pouring."
-      },
-      {
-        id: 29,
-        title: "The Gateway Arch Evening Tram & Riverfront",
-        category: "Interactive Outings",
-        neighborhood: "Downtown St. Louis",
-        duration: "1.5–2 Hours",
-        summary: "Extended holiday hours Dec 26–29 until 8:00 PM let you ride the tram to the top after dark for illuminated skyline and river views.",
-        fullDescription: "Ride the iconic tram 630 feet to the top of the Gateway Arch during extended evening hours (until 8:00 PM on Dec 26–29) to take in panoramic views of the lit downtown skyline and Mississippi River.",
-        highlights: [
-          "Extended evening tram rides until 8:00 PM on Dec 26–29",
-          "Panoramic views of the illuminated skyline and Mississippi River",
-          "Indoor climate-controlled tram pods and observation deck"
-        ],
-        datePill: "Dec 24 & Dec 26–29",
-        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Open Dec 24 (9 AM–4 PM) and Dec 26–29 (9 AM–8 PM); monument closed Dec 25 (park grounds open).",
-        locationAddress: "11 N 4th St, St. Louis, MO 63102",
-        setting: "Indoor Tram & Observation Deck • Riverfront",
-        tags: ["Indoor & Warm", "Advance Booking"],
-        tips: "Sunset or evening tram slots between 4:30 PM and 7:00 PM are especially memorable."
+        tags: ["Indoor", "Advance Booking Recommended", "St. Charles Area"],
+        tips: "Very convenient if we're spending the day near St. Charles or Chesterfield."
       },
       {
         id: 30,
-        title: "St. Louis Union Station Grand Hall & Wheel",
-        category: "Interactive Outings",
+        title: "City Museum Weirdly Wonderful Holidays & Glow City Admission",
+        category: "Escape Rooms, Game Shows & Interactive Adventures",
         neighborhood: "Downtown St. Louis",
-        duration: "2–3 Hours",
-        summary: "Hourly 3D ceiling light shows inside an 1894 train terminal, climate-controlled St. Louis Wheel gondolas, and Polar Express train rides.",
-        fullDescription: "Inside a restored 1894 train terminal, Union Station pairs hourly 3D light projections across its 65-foot barrel-vaulted Grand Hall ceiling with enclosed, heated gondolas on the 200-foot St. Louis Wheel and evening Polar Express train rides.",
+        duration: "2.5–3 Hours",
+        summary: "Ticketed admission to St. Louis's iconic 10-story architectural wonderland decked out in seasonal lights, secret tunnels, and evening Glow City illuminations.",
+        fullDescription: "Housed inside a 600,000-square-foot former shoe factory, City Museum is a surreal indoor labyrinth of mosaic caves, giant slides, architectural relics, and seasonal holiday light installations—with evening Glow City lighting after dusk.",
         highlights: [
-          "Hourly 3D light projections across the 65-foot Grand Hall ceiling",
-          "Enclosed, climate-controlled gondolas on the 200-foot St. Louis Wheel",
-          "Evening Polar Express train rides running Dec 26–29"
+          "One-of-a-kind 10-story indoor playground of mosaic tunnels, caves, and salvaged architecture",
+          "Weirdly Wonderful Holidays decor and evening Glow City light displays",
+          "Includes access to Beatnik Bob's retro arcade and cozy indoor cafes"
         ],
         datePill: "Dec 24 & Dec 26–29",
         availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
-        scheduleDetails: "Grand Hall & Wheel open Dec 24 and Dec 26–29 (closed Dec 25); Polar Express runs evenings Dec 26–29.",
-        locationAddress: "1820 Market St, St. Louis, MO 63103",
-        setting: "Indoor & Enclosed Gondolas • Historic Terminal",
-        tags: ["Indoor & Warm"],
-        tips: "Two blocks from Enterprise Center—easy to pair with a Blues game or downtown dinner."
+        scheduleDetails: "Open Thu Dec 24 (10 AM–4 PM) and daily Dec 26–29 (closed Dec 25).",
+        locationAddress: "750 N 16th St, St. Louis, MO 63103",
+        setting: "Indoor • Surreal Architectural Wonderland",
+        tags: ["Indoor", "Advance Booking Recommended"],
+        tips: "Wear comfortable closed-toe shoes and bring a small flashlight or phone light for exploring the mosaic caves."
       }
     ];
 
     const CATEGORIES = [
       "All",
-      "Hands-On Classes",
-      "Escape & Puzzles",
-      "Board Games & Trivia",
-      "Live Shows & Sports",
-      "Holiday Lights",
-      "Interactive Outings"
+      "Live Shows & Holiday Events",
+      "Hands-On Maker & Culinary Workshops",
+      "Escape Rooms, Game Shows & Interactive Adventures"
     ];
 
     const QUICK_VIBES = [
       "Hands-On Maker",
       "Board Game / Puzzle Vibe",
-      "Indoor & Warm",
-      "Advance Booking",
+      "Indoor",
+      "Advance Booking Recommended",
       "St. Charles Area"
     ];
 
     const CATEGORY_STYLES = {
-      "Hands-On Classes": "bg-gold-100 text-gold-600 border border-gold-500/25",
-      "Escape & Puzzles": "bg-burgundy-50 text-burgundy-600 border border-burgundy-600/20",
-      "Board Games & Trivia": "bg-forest-50 text-forest-600 border border-forest-600/20",
-      "Live Shows & Sports": "bg-purple-50 text-purple-800 border border-purple-600/20",
-      "Holiday Lights": "bg-emerald-50 text-emerald-800 border border-emerald-600/20",
-      "Interactive Outings": "bg-amber-50 text-amber-800 border border-amber-600/20"
+      "Live Shows & Holiday Events": "bg-burgundy-50 text-burgundy-600 border border-burgundy-600/20",
+      "Hands-On Maker & Culinary Workshops": "bg-gold-100 text-gold-600 border border-gold-500/25",
+      "Escape Rooms, Game Shows & Interactive Adventures": "bg-forest-50 text-forest-600 border border-forest-600/20"
     };
 
     const STORAGE_KEY = "ryan_emily_wedding_wishlist_v1";
-
-    let state = {
-      selectedCategory: "All",
-      selectedDate: "all",
-      selectedVibes: new Set(),
-      searchQuery: "",
-      wishlist: {}, // { [id]: { id, day, note } }
-      activeModalItemId: null,
-      envelopeOpened: false
-    };
-
-    /* =====================================================================
-       ENVELOPE ENTRANCE CHOREOGRAPHY
-    ====================================================================== */
-    function spawnGoldSparkles(originX, originY) {
-      const colors = ["#C59B47", "#D8B263", "#F7EED7", "#6B2D38", "#FFFDF9"];
-      const particleCount = 26;
-
-      for (let i = 0; i < particleCount; i++) {
-        const dot = document.createElement("span");
-        dot.className = "sparkle-particle";
-        const size = Math.floor(Math.random() * 6) + 5;
-        const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
-        const distance = 65 + Math.random() * 115;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance - 20;
-
-        dot.style.width = `${size}px`;
-        dot.style.height = `${size}px`;
-        dot.style.left = `${originX}px`;
-        dot.style.top = `${originY}px`;
-        dot.style.backgroundColor = colors[i % colors.length];
-        dot.style.setProperty("--tx", `${tx}px`);
-        dot.style.setProperty("--ty", `${ty}px`);
-
-        document.body.appendChild(dot);
-        setTimeout(() => dot.remove(), 1000);
-      }
-    }
-
-    function openWeddingEnvelope(event) {
-      if (state.envelopeOpened) return;
-      state.envelopeOpened = true;
-
-      const sealBtn = document.getElementById("waxSealBtn");
-      const rect = sealBtn.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      // (a) Gold sparkle burst from wax seal
-      spawnGoldSparkles(centerX, centerY);
-
-      // (b) Trigger 3D top flap rotateX(180deg) & rising preview card
-      const envelope = document.getElementById("weddingEnvelope");
-      envelope.classList.add("envelope-open");
-
-      // Fade out front address text & caption cleanly as flap opens
-      document.getElementById("envelopeFrontText").style.opacity = "0";
-      document.getElementById("envelopePostmark").style.opacity = "0";
-      document.getElementById("envelopeCaption").style.opacity = "0";
-
-      // (c) Transition smoothly to Stage 3 expanded heirloom thank-you card
-      setTimeout(() => {
-        const stageContainer = document.getElementById("envelopeStageContainer");
-        const letterCard = document.getElementById("thankYouLetterCard");
-        stageContainer.classList.add("hidden");
-        letterCard.classList.remove("hidden");
-        letterCard.classList.add("letter-card-enter");
-      }, 1050);
-    }
-
-    function enterCatalogFromLetter() {
-      const overlay = document.getElementById("envelopeOverlay");
-      overlay.style.opacity = "0";
-      overlay.style.pointerEvents = "none";
-      document.body.classList.remove("overflow-hidden");
-      setTimeout(() => {
-        overlay.classList.add("hidden");
-      }, 500);
-    }
-
-    function skipEnvelopeIntro() {
-      enterCatalogFromLetter();
-    }
-
-    function replayEnvelopeIntro() {
-      // Reset envelope state cleanly so user can experience the 3D opening again
-      state.envelopeOpened = false;
-
-      const overlay = document.getElementById("envelopeOverlay");
-      const stageContainer = document.getElementById("envelopeStageContainer");
-      const letterCard = document.getElementById("thankYouLetterCard");
-      const envelope = document.getElementById("weddingEnvelope");
-
-      envelope.classList.remove("envelope-open");
-      document.getElementById("envelopeFrontText").style.opacity = "1";
-      document.getElementById("envelopePostmark").style.opacity = "1";
-      document.getElementById("envelopeCaption").style.opacity = "1";
-
-      letterCard.classList.add("hidden");
-      letterCard.classList.remove("letter-card-enter");
-      stageContainer.classList.remove("hidden");
-
-      overlay.classList.remove("hidden");
-      overlay.style.pointerEvents = "auto";
-      // Trigger reflow before fading opacity back in
-      void overlay.offsetWidth;
-      overlay.style.opacity = "1";
-      document.body.classList.add("overflow-hidden");
-    }
-
-    /* =====================================================================
-       WISHLIST STORAGE & STATE
-    ====================================================================== */
-    function loadWishlist() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            state.wishlist = parsed;
-          }
-        }
-      } catch (err) {
-        console.warn("Unable to read wishlist from localStorage:", err);
-      }
-    }
-
-    function persistWishlist() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wishlist));
-      } catch (err) {
-        console.warn("Unable to save wishlist to localStorage:", err);
-      }
-    }
-
-    /* =====================================================================
-       FILTER & CATALOG RENDERING
-    ====================================================================== */
-    function renderCategoryTabs() {
-      const container = document.getElementById("categoryTabs");
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = state.selectedCategory === cat;
-        const count = cat === "All"
-          ? EXPERIENCES.length
-          : EXPERIENCES.filter(item => item.category === cat).length;
-
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
-              isActive
-                ? "bg-burgundy-600 text-white shadow-2xs"
-                : "bg-white text-charcoal-800 border border-ivory-300 hover:bg-ivory-200/70"
-            }"
-          >
-            <span>${cat}</span>
-            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${
-              isActive ? "bg-white/20 text-white" : "bg-ivory-100 text-mutedslate"
-            }">${count}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function renderQuickVibes() {
-      const container = document.getElementById("quickVibeContainer");
-      container.innerHTML = QUICK_VIBES.map(vibe => {
-        const active = state.selectedVibes.has(vibe);
-        return `
-          <button
-            type="button"
-            onclick="toggleQuickVibe('${vibe.replace(/'/g, "\\'")}')"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition ${
-              active
-                ? "bg-forest-600 text-white shadow-2xs"
-                : "bg-white text-charcoal-800 border border-ivory-300 hover:border-forest-600/50"
-            }"
-          >
-            ${active ? '<span>✓</span>' : ''}
-            <span>${vibe}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function getFilteredExperiences() {
-      const q = state.searchQuery.trim().toLowerCase();
-
-      return EXPERIENCES.filter(item => {
-        if (state.selectedCategory !== "All" && item.category !== state.selectedCategory) {
-          return false;
-        }
-        if (state.selectedDate !== "all" && !item.availableDates.includes(state.selectedDate)) {
-          return false;
-        }
-        for (const vibe of state.selectedVibes) {
-          if (!item.tags.includes(vibe)) {
-            return false;
-          }
-        }
-        if (q) {
-          const haystack = [
-            item.title,
-            item.category,
-            item.neighborhood,
-            item.summary,
-            item.fullDescription,
-            item.tips,
-            ...item.highlights,
-            ...item.tags
-          ].join(" ").toLowerCase();
-          if (!haystack.includes(q)) {
-            return false;
-          }
-        }
-        return true;
-      });
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById("catalogGrid");
-      const emptyState = document.getElementById("emptyState");
-      const resultsText = document.getElementById("resultsCountText");
-      const resetBtn = document.getElementById("resetFiltersBtn");
-      const dec25Notice = document.getElementById("dec25Notice");
-
-      dec25Notice.classList.toggle("hidden", state.selectedDate !== "Dec 25");
-
-      const items = getFilteredExperiences();
-      const hasActiveFilters =
-        state.selectedCategory !== "All" ||
-        state.selectedDate !== "all" ||
-        state.selectedVibes.size > 0 ||
-        state.searchQuery.trim() !== "";
-
-      resetBtn.classList.toggle("hidden", !hasActiveFilters);
-      resultsText.textContent = items.length === EXPERIENCES.length
-        ? `Showing all ${EXPERIENCES.length} curated experiences`
-        : `Showing ${items.length} of ${EXPERIENCES.length} experiences`;
-
-      if (items.length === 0) {
-        grid.classList.add("hidden");
-        emptyState.classList.remove("hidden");
-        return;
-      }
-
-      grid.classList.remove("hidden");
-      emptyState.classList.add("hidden");
-
-      grid.innerHTML = items.map(item => {
-        const isSaved = Boolean(state.wishlist[item.id]);
-        const savedDay = isSaved ? state.wishlist[item.id].day : null;
-        const badgeStyle = CATEGORY_STYLES[item.category] || "bg-ivory-200 text-charcoal-800";
-
-        return `
-          <article
-            onclick="openDetailModal(${item.id})"
-            class="card-hover cursor-pointer bg-ivory-50 border ${
-              isSaved ? "border-burgundy-600 ring-1 ring-burgundy-600/20" : "border-ivory-300"
-            } rounded-2xl p-5 shadow-2xs hover:shadow-md flex flex-col justify-between"
-          >
-            <div>
-              <!-- Top Row: Category Badge & Pacing -->
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeStyle}">
-                  ${item.category}
-                </span>
-                <span class="text-[11px] font-medium text-mutedslate bg-ivory-200/80 px-2.5 py-0.5 rounded-md">
-                  ${item.duration}
-                </span>
-              </div>
-
-              <!-- Neighborhood -->
-              <div class="flex items-center gap-1 text-xs font-medium text-forest-600 mb-1">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span class="truncate">${item.neighborhood}</span>
-              </div>
-
-              <!-- Title -->
-              <h3 class="font-serif text-xl font-bold text-charcoal-900 leading-snug mb-2">
-                ${item.title}
-              </h3>
-
-              <!-- Concise Description -->
-              <p class="text-sm text-charcoal-800/90 leading-relaxed mb-3.5">
-                ${item.summary}
-              </p>
-
-              <!-- Key Highlight Box -->
-              <p class="text-xs text-mutedslate bg-ivory-100 border border-ivory-200 rounded-xl px-3 py-2 mb-4">
-                <span class="font-semibold text-charcoal-900">Highlight:</span> ${item.highlights[0]}
-              </p>
-            </div>
-
-            <!-- Footer Metadata & Actions -->
-            <div class="pt-3.5 border-t border-ivory-200 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-lg">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                  <span>${item.datePill}</span>
-                </span>
-
-                ${isSaved && savedDay && savedDay !== "Any Day" ? `
-                  <span class="text-[11px] font-bold text-burgundy-600 bg-burgundy-50 px-2 py-0.5 rounded-md">
-                    ${savedDay}
-                  </span>
-                ` : ""}
-              </div>
-
-              <div class="flex items-center gap-2" onclick="event.stopPropagation()">
-                <button
-                  type="button"
-                  onclick="openDetailModal(${item.id})"
-                  class="flex-1 bg-ivory-200/80 hover:bg-ivory-200 text-charcoal-900 text-xs font-semibold py-2.5 px-3 rounded-xl transition"
-                >
-                  Details
-                </button>
-                <button
-                  type="button"
-                  onclick="toggleWishlistItem(${item.id})"
-                  class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl transition ${
-                    isSaved
-                      ? "bg-burgundy-600 hover:bg-burgundy-700 text-white shadow-2xs"
-                      : "bg-forest-600 hover:bg-forest-700 text-white"
-                  }"
-                >
-                  ${isSaved ? `
-                    <span>♥ Saved</span>
-                  ` : `
-                    <span>♡ Save Pick</span>
-                  `}
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function selectCategory(category) {
-      state.selectedCategory = category;
-      renderCategoryTabs();
-      renderCatalog();
-    }
-
-    function toggleQuickVibe(vibe) {
-      if (state.selectedVibes.has(vibe)) {
-        state.selectedVibes.delete(vibe);
-      } else {
-        state.selectedVibes.add(vibe);
-      }
-      renderQuickVibes();
-      renderCatalog();
-    }
-
-    function clearSearch() {
-      state.searchQuery = "";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-      renderCatalog();
-    }
-
-    function resetAllFilters() {
-      state.selectedCategory = "All";
-      state.selectedDate = "all";
-      state.selectedVibes.clear();
-      state.searchQuery = "";
-
-      document.getElementById("dateDropdown").value = "all";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-
-      renderCategoryTabs();
-      renderQuickVibes();
-      renderCatalog();
-    }
-
-    /* =====================================================================
-       WISHLIST MANAGEMENT
-    ====================================================================== */
-    function toggleWishlistItem(id, customDay = null) {
-      if (state.wishlist[id]) {
-        delete state.wishlist[id];
-        showToast("Removed from Our Wishlist");
-      } else {
-        state.wishlist[id] = {
-          id,
-          day: customDay || "Any Day",
-          note: ""
-        };
-        showToast("Added to Our Wishlist");
-      }
-      persistWishlist();
-      updateWishlistBadges();
-      renderCatalog();
-      renderWishlistDrawer();
-      if (state.activeModalItemId === id) {
-        updateModalFooterControls(id);
-      }
-    }
-
-    function assignWishlistDay(id, day) {
-      if (!state.wishlist[id]) {
-        state.wishlist[id] = { id, day, note: "" };
-      } else {
-        state.wishlist[id].day = day;
-      }
-      persistWishlist();
-      updateWishlistBadges();
-      renderCatalog();
-      renderWishlistDrawer();
-      showToast(day === "Any Day" ? "Set to Any Day" : `Preferred day: ${day}`);
-    }
-
-    function updateWishlistNote(id, noteText) {
-      if (state.wishlist[id]) {
-        state.wishlist[id].note = noteText;
-        persistWishlist();
-      }
-    }
-
-    function updateWishlistBadges() {
-      const count = Object.keys(state.wishlist).length;
-      document.getElementById("mobileWishlistBadge").textContent = count;
-      document.getElementById("desktopWishlistBadge").textContent = count;
-    }
-
-    /* =====================================================================
-       DETAIL MODAL
-    ====================================================================== */
-    function openDetailModal(id) {
-      const item = EXPERIENCES.find(i => i.id === id);
-      if (!item) return;
-
-      state.activeModalItemId = id;
-
-      const badge = document.getElementById("modalCategoryBadge");
-      badge.textContent = item.category;
-      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${CATEGORY_STYLES[item.category] || ""}`;
-
-      document.getElementById("modalNeighborhoodBadge").textContent = item.neighborhood;
-      document.getElementById("modalDurationBadge").textContent = `Typical Pacing: ${item.duration}`;
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalFullDescription").textContent = item.fullDescription;
-      document.getElementById("modalSchedule").textContent = item.scheduleDetails;
-      document.getElementById("modalLocation").textContent = item.locationAddress;
-      document.getElementById("modalSetting").textContent = item.setting;
-      document.getElementById("modalTips").textContent = item.tips;
-
-      document.getElementById("modalHighlights").innerHTML = item.highlights
-        .map(h => `<li>${h}</li>`)
-        .join("");
-
-      document.getElementById("modalTags").innerHTML = item.tags
-        .map(t => `<span class="text-xs font-medium bg-ivory-50 border border-ivory-300 text-charcoal-800 px-2.5 py-1 rounded-lg">#${t}</span>`)
-        .join("");
-
-      updateModalFooterControls(id);
-
-      document.getElementById("detailModal").classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function updateModalFooterControls(id) {
-      const isSaved = Boolean(state.wishlist[id]);
-      const daySelect = document.getElementById("modalDaySelect");
-      const saveBtn = document.getElementById("modalSaveBtn");
-
-      daySelect.value = isSaved ? state.wishlist[id].day : "Any Day";
-
-      if (isSaved) {
-        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-burgundy-600 hover:bg-burgundy-700 text-white transition";
-        saveBtn.innerHTML = `<span>♥ Saved in Wishlist (Remove)</span>`;
-      } else {
-        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest-600 hover:bg-forest-700 text-white transition";
-        saveBtn.innerHTML = `<span>♡ Save to Wishlist</span>`;
-      }
-    }
-
-    function handleModalDayChange() {
-      const id = state.activeModalItemId;
-      if (!id) return;
-      const selectedDay = document.getElementById("modalDaySelect").value;
-      assignWishlistDay(id, selectedDay);
-      updateModalFooterControls(id);
-    }
-
-    function toggleWishlistFromModal() {
-      const id = state.activeModalItemId;
-      if (!id) return;
-      const selectedDay = document.getElementById("modalDaySelect").value;
-      toggleWishlistItem(id, selectedDay);
-    }
-
-    function closeDetailModal() {
-      state.activeModalItemId = null;
-      document.getElementById("detailModal").classList.add("hidden");
-      if (document.getElementById("wishlistDrawer").classList.contains("hidden") &&
-          document.getElementById("envelopeOverlay").classList.contains("hidden")) {
-        document.body.classList.remove("overflow-hidden");
-      }
-    }
-
-    /* =====================================================================
-       WISHLIST DRAWER
-    ====================================================================== */
-    function toggleWishlistDrawer(open) {
-      const drawer = document.getElementById("wishlistDrawer");
-      cancelClearWishlist();
-      if (open) {
-        renderWishlistDrawer();
-        drawer.classList.remove("hidden");
-        document.body.classList.add("overflow-hidden");
-      } else {
-        drawer.classList.add("hidden");
-        if (document.getElementById("detailModal").classList.contains("hidden") &&
-            document.getElementById("envelopeOverlay").classList.contains("hidden")) {
-          document.body.classList.remove("overflow-hidden");
-        }
-      }
-    }
-
-    function renderWishlistDrawer() {
-      const container = document.getElementById("wishlistContent");
-      const countLabel = document.getElementById("drawerCountLabel");
-      const copyBtn = document.getElementById("copyWishlistBtn");
-      const clearBtn = document.getElementById("clearWishlistBtn");
-
-      const savedEntries = Object.values(state.wishlist)
-        .map(entry => ({
-          ...entry,
-          item: EXPERIENCES.find(i => i.id === entry.id)
-        }))
-        .filter(entry => Boolean(entry.item));
-
-      const count = savedEntries.length;
-      countLabel.textContent = `${count} ${count === 1 ? "experience" : "experiences"} saved`;
-      copyBtn.disabled = count === 0;
-      clearBtn.disabled = count === 0;
-
-      if (count === 0) {
-        container.innerHTML = `
-          <div class="text-center py-14 px-4">
-            <div class="w-12 h-12 rounded-full bg-ivory-200 text-burgundy-600 flex items-center justify-center mx-auto mb-3 font-serif text-xl font-bold">
-              ♡
-            </div>
-            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-1">Your wishlist is empty</h3>
-            <p class="text-xs text-mutedslate leading-relaxed max-w-xs mx-auto">
-              Tap "Save Pick" on any class, escape room, show, or outing that looks fun—then copy and send your favorites to Ryan &amp; Emily!
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      const dayOptions = [
-        "Any Day",
-        "Thu, Dec 24",
-        "Fri, Dec 25",
-        "Sat, Dec 26",
-        "Sun, Dec 27",
-        "Mon, Dec 28",
-        "Tue, Dec 29"
-      ];
-
-      container.innerHTML = savedEntries.map(({ item, day, note }) => `
-        <div class="bg-ivory-50 border border-ivory-300 rounded-xl p-4 shadow-2xs space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-semibold uppercase tracking-wider text-burgundy-600">${item.category}</span>
-              <h4
-                onclick="toggleWishlistDrawer(false); openDetailModal(${item.id});"
-                class="font-serif text-lg font-bold text-charcoal-900 hover:text-burgundy-600 cursor-pointer leading-snug"
-              >
-                ${item.title}
-              </h4>
-              <p class="text-xs text-mutedslate mt-0.5">${item.neighborhood} • ${item.datePill}</p>
-            </div>
-            <button
-              type="button"
-              onclick="toggleWishlistItem(${item.id})"
-              class="text-mutedslate hover:text-burgundy-600 p-1 rounded-lg transition"
-              title="Remove pick"
-              aria-label="Remove ${item.title}"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-            </button>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-ivory-200">
-            <label class="text-[11px] font-semibold text-mutedslate">Preferred Day:</label>
-            <select
-              onchange="assignWishlistDay(${item.id}, this.value)"
-              class="bg-white border border-ivory-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25"
-            >
-              ${dayOptions.map(opt => `
-                <option value="${opt}" ${day === opt ? "selected" : ""}>
-                  ${opt === "Any Day" ? "Any Day (Flexible)" : opt}
-                </option>
-              `).join("")}
-            </select>
-          </div>
-
-          <div>
-            <input
-              type="text"
-              value="${(note || "").replace(/"/g, "&quot;")}"
-              oninput="updateWishlistNote(${item.id}, this.value)"
-              placeholder="Optional note (e.g., 'Mom loves this one!')"
-              class="w-full bg-white border border-ivory-200 rounded-lg px-2.5 py-1.5 text-xs text-charcoal-800 placeholder-mutedslate/60 focus:outline-none focus:border-burgundy-600"
-            />
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function requestClearWishlist() {
-      document.getElementById("clearConfirmBar").classList.remove("hidden");
-    }
-
-    function cancelClearWishlist() {
-      document.getElementById("clearConfirmBar").classList.add("hidden");
-    }
-
-    function confirmClearWishlist() {
-      state.wishlist = {};
-      persistWishlist();
-      updateWishlistBadges();
-      renderCatalog();
-      renderWishlistDrawer();
-      cancelClearWishlist();
-      showToast("Wishlist cleared");
-    }
-
-    function copyWishlistToClipboard() {
-      const savedEntries = Object.values(state.wishlist)
-        .map(entry => ({
-          ...entry,
-          item: EXPERIENCES.find(i => i.id === entry.id)
-        }))
-        .filter(entry => Boolean(entry.item));
-
-      if (savedEntries.length === 0) return;
-
-      const dayOrder = [
-        "Thu, Dec 24",
-        "Fri, Dec 25",
-        "Sat, Dec 26",
-        "Sun, Dec 27",
-        "Mon, Dec 28",
-        "Tue, Dec 29",
-        "Any Day"
-      ];
-
-      let lines = [
-        "ST. LOUIS & ST. CHARLES GETAWAY WISHLIST (DEC 24–29, 2026)",
-        "For Ryan & Emily • Group of 4",
-        "------------------------------------------------------------"
-      ];
-
-      dayOrder.forEach(dayKey => {
-        const group = savedEntries.filter(e => e.day === dayKey);
-        if (group.length > 0) {
-          lines.push("");
-          lines.push(dayKey === "Any Day" ? "FLEXIBLE / ANY DAY PICKS:" : `${dayKey.toUpperCase()}:`);
-          group.forEach(({ item, note }) => {
-            const noteSuffix = note && note.trim() ? ` — Note: "${note.trim()}"` : "";
-            lines.push(`• ${item.title} (${item.neighborhood})${noteSuffix}`);
-          });
-        }
-      });
-
-      const formattedText = lines.join("\n");
-
-      const textarea = document.createElement("textarea");
-      textarea.value = formattedText;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      try {
-        document.execCommand("copy");
-        showToast("Wishlist copied! Ready to text or email Ryan & Emily.");
-      } catch (err) {
-        showToast("Unable to copy automatically.");
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
-
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById("toastNotification");
-      document.getElementById("toastMessage").textContent = message;
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 2600);
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (!document.getElementById("detailModal").classList.contains("hidden")) {
-          closeDetailModal();
-        } else if (!document.getElementById("wishlistDrawer").classList.contains("hidden")) {
-          toggleWishlistDrawer(false);
-        }
-      }
-    });
-
-    window.addEventListener("DOMContentLoaded", () => {
-      // Lock background scroll while initial envelope overlay is open
-      document.body.classList.add("overflow-hidden");
-
-      loadWishlist();
-      updateWishlistBadges();
-      renderCategoryTabs();
-      renderQuickVibes();
-      renderCatalog();
-
-      const searchInput = document.getElementById("searchInput");
-      const clearSearchBtn = document.getElementById("clearSearchBtn");
-      searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
-        renderCatalog();
-      });
-
-      document.getElementById("dateDropdown").addEventListener("change", (e) => {
-        state.selectedDate = e.target.value;
-        renderCatalog();
-      });
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
