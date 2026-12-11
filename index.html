@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Wedding Thank You — St. Louis &amp; St. Charles Holiday Getaway (Dec 24–29, 2026)</title>
+  <title>A Wedding Thank You — St. Louis &amp; St. Charles Holiday Experience (Dec 24–29, 2026)</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
@@ -111,6 +111,7 @@
         0 8px 24px -6px rgba(107, 45, 56, 0.16),
         inset 0 0 0 1px rgba(197, 155, 71, 0.45);
       z-index: 1;
+      pointer-events: none;
     }
 
     /* Botanical Gold & Burgundy Pattern Liner inside Envelope */
@@ -140,6 +141,7 @@
       border: 1px solid rgba(216, 178, 99, 0.45);
       z-index: 2;
       overflow: hidden;
+      pointer-events: none;
     }
 
     /* Folded Pocket Flaps (Left, Right, Bottom) */
@@ -158,6 +160,7 @@
       background: linear-gradient(110deg, #FBF8F1 0%, #EFE6D5 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
       filter: drop-shadow(2px 0 4px rgba(35, 31, 32, 0.08));
+      pointer-events: none;
     }
 
     .pocket-right {
@@ -166,6 +169,7 @@
       background: linear-gradient(250deg, #FBF8F1 0%, #EFE6D5 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
       filter: drop-shadow(-2px 0 4px rgba(35, 31, 32, 0.08));
+      pointer-events: none;
     }
 
     .pocket-bottom {
@@ -174,6 +178,7 @@
       background: linear-gradient(0deg, #FFFDF9 0%, #F4ECE0 85%, #EAE0CE 100%);
       clip-path: polygon(0 100%, 50% 45%, 100% 100%);
       filter: drop-shadow(0 -3px 6px rgba(35, 31, 32, 0.1));
+      pointer-events: none;
     }
 
     /* Gold Hairline Trim on Envelope Front */
@@ -208,6 +213,7 @@
       border-top-left-radius: 14px;
       border-top-right-radius: 14px;
       filter: drop-shadow(0 5px 8px rgba(35, 31, 32, 0.14));
+      pointer-events: none;
     }
 
     /* State when envelope opens */
@@ -248,7 +254,8 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 10;
+      pointer-events: auto;
+      z-index: 25;
       animation: sealPulse 2.4s infinite ease-in-out;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
     }
@@ -259,6 +266,7 @@
       inset: 5px;
       border-radius: 9999px;
       border: 1px dashed rgba(216, 178, 99, 0.7);
+      pointer-events: none;
     }
 
     .wax-seal:hover {
@@ -308,6 +316,7 @@
       z-index: 3;
       padding: 18px 20px;
       box-shadow: 0 4px 16px rgba(35, 31, 32, 0.08);
+      pointer-events: none;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
 
@@ -431,10 +440,11 @@
           <button
             id="waxSealBtn"
             type="button"
+            onclick="event.stopPropagation(); openWeddingEnvelope(event);"
             class="wax-seal focus:outline-none"
             aria-label="Break wax seal to open letter"
           >
-            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold-100 drop-shadow-xs">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold-100 drop-shadow-xs pointer-events-none">
               R &amp; E
             </span>
           </button>
@@ -475,7 +485,7 @@
 
           <!-- Heartfelt Message -->
           <p class="text-sm sm:text-base text-charcoal-800 leading-relaxed sm:leading-loose font-normal text-left sm:text-center">
-            Thank you so much for your endless love, generosity, and support in making our wedding so unforgettable. As a small token of our gratitude, we’d love to treat you to a getaway together in St. Louis &amp; St. Charles from December 24–29, 2026. Everything is taken care of—so don’t worry about a single detail. Flip through the catalog we put together for you and pick whichever classes, shows, games, or adventures sound the most fun!
+            Thank you so much for your everything you've done to help us with the wedding. We could not have done it without you. As a small token of our gratitude, we’d love to treat you to an experience together in St. Louis &amp; St. Charles from December 24–29, 2026. Flip through the catalog we put together for you and pick whichever adventure sound the most fun!
           </p>
 
           <!-- Handwritten-Style Serif Sign-off -->
@@ -1553,4 +1563,740 @@
     };
 
     const STORAGE_KEY = "ryan_emily_wedding_wishlist_v1";
-// ... existing code ... -->
+
+    let state = {
+      selectedCategory: "All",
+      selectedDate: "all",
+      selectedVibes: new Set(),
+      searchQuery: "",
+      wishlist: {}, // { [id]: { id, day, note } }
+      activeModalItemId: null,
+      envelopeOpened: false
+    };
+
+    /* =====================================================================
+       3D WEDDING THANK-YOU ENVELOPE CHOREOGRAPHY
+    ====================================================================== */
+    function spawnGoldSparkles(originX, originY) {
+      const colors = ["#C59B47", "#D8B263", "#A67E32", "#6B2D38", "#FFFDF9"];
+      const particleCount = 28;
+
+      for (let i = 0; i < particleCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle-particle";
+        const size = Math.floor(Math.random() * 6) + 5;
+        const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
+        const distance = 70 + Math.random() * 120;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 22;
+
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${originX}px`;
+        dot.style.top = `${originY}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.setProperty("--tx", `${tx}px`);
+        dot.style.setProperty("--ty", `${ty}px`);
+
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 1000);
+      }
+    }
+
+    function openWeddingEnvelope(evt) {
+      if (state.envelopeOpened) return;
+      state.envelopeOpened = true;
+
+      const sealBtn = document.getElementById("waxSealBtn");
+      const rect = sealBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      spawnGoldSparkles(centerX, centerY);
+
+      const envelope = document.getElementById("weddingEnvelope");
+      envelope.classList.add("envelope-open");
+
+      document.getElementById("envelopeFrontText").style.opacity = "0";
+      document.getElementById("envelopePostmark").style.opacity = "0";
+      document.getElementById("envelopeCaption").style.opacity = "0";
+
+      setTimeout(() => {
+        const stageContainer = document.getElementById("envelopeStageContainer");
+        const letterCard = document.getElementById("thankYouLetterCard");
+        stageContainer.classList.add("hidden");
+        letterCard.classList.remove("hidden");
+        letterCard.classList.add("letter-card-enter");
+      }, 1050);
+    }
+
+    function enterCatalogFromLetter() {
+      const overlay = document.getElementById("envelopeOverlay");
+      overlay.style.opacity = "0";
+      overlay.style.pointerEvents = "none";
+      document.body.classList.remove("overflow-hidden");
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 500);
+    }
+
+    function skipEnvelopeIntro() {
+      enterCatalogFromLetter();
+    }
+
+    function replayEnvelopeIntro() {
+      state.envelopeOpened = false;
+
+      const overlay = document.getElementById("envelopeOverlay");
+      const stageContainer = document.getElementById("envelopeStageContainer");
+      const letterCard = document.getElementById("thankYouLetterCard");
+      const envelope = document.getElementById("weddingEnvelope");
+
+      envelope.classList.remove("envelope-open");
+      document.getElementById("envelopeFrontText").style.opacity = "1";
+      document.getElementById("envelopePostmark").style.opacity = "1";
+      document.getElementById("envelopeCaption").style.opacity = "1";
+
+      letterCard.classList.add("hidden");
+      letterCard.classList.remove("letter-card-enter");
+      stageContainer.classList.remove("hidden");
+
+      overlay.classList.remove("hidden");
+      overlay.style.pointerEvents = "auto";
+      void overlay.offsetWidth;
+      overlay.style.opacity = "1";
+      document.body.classList.add("overflow-hidden");
+    }
+
+    /* =====================================================================
+       PERSISTENT WISHLIST STORAGE
+    ====================================================================== */
+    function loadWishlist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.wishlist = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Unable to read wishlist from localStorage:", err);
+      }
+    }
+
+    function persistWishlist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wishlist));
+      } catch (err) {
+        console.warn("Unable to save wishlist to localStorage:", err);
+      }
+    }
+
+    /* =====================================================================
+       CATALOG RENDERING & FILTERS
+    ====================================================================== */
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat;
+        const count = cat === "All"
+          ? EXPERIENCES.length
+          : EXPERIENCES.filter(item => item.category === cat).length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              isActive
+                ? "bg-burgundy-600 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-ivory-300 hover:bg-ivory-200/70"
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${
+              isActive ? "bg-white/20 text-white" : "bg-ivory-100 text-mutedslate"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderQuickVibes() {
+      const container = document.getElementById("quickVibeContainer");
+      container.innerHTML = QUICK_VIBES.map(vibe => {
+        const active = state.selectedVibes.has(vibe);
+        return `
+          <button
+            type="button"
+            onclick="toggleQuickVibe('${vibe.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition ${
+              active
+                ? "bg-forest-600 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-ivory-300 hover:border-forest-600/50"
+            }"
+          >
+            ${active ? '<span>✓</span>' : ''}
+            <span>${vibe}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function getFilteredExperiences() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return EXPERIENCES.filter(item => {
+        if (state.selectedCategory !== "All" && item.category !== state.selectedCategory) {
+          return false;
+        }
+        if (state.selectedDate !== "all" && !item.availableDates.includes(state.selectedDate)) {
+          return false;
+        }
+        for (const vibe of state.selectedVibes) {
+          if (!item.tags.includes(vibe)) {
+            return false;
+          }
+        }
+        if (q) {
+          const haystack = [
+            item.title,
+            item.category,
+            item.neighborhood,
+            item.summary,
+            item.fullDescription,
+            item.tips,
+            item.scheduleDetails,
+            ...item.highlights,
+            ...item.tags
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsText = document.getElementById("resultsCountText");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      const dec25Notice = document.getElementById("dec25Notice");
+
+      dec25Notice.classList.toggle("hidden", state.selectedDate !== "Dec 25");
+
+      const items = getFilteredExperiences();
+      const hasActiveFilters =
+        state.selectedCategory !== "All" ||
+        state.selectedDate !== "all" ||
+        state.selectedVibes.size > 0 ||
+        state.searchQuery.trim() !== "";
+
+      resetBtn.classList.toggle("hidden", !hasActiveFilters);
+      resultsText.textContent = items.length === EXPERIENCES.length
+        ? `Showing all ${EXPERIENCES.length} curated experiences`
+        : `Showing ${items.length} of ${EXPERIENCES.length} experiences`;
+
+      if (items.length === 0) {
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = items.map(item => {
+        const isSaved = Boolean(state.wishlist[item.id]);
+        const savedDay = isSaved ? state.wishlist[item.id].day : null;
+        const badgeStyle = CATEGORY_STYLES[item.category] || "bg-ivory-200 text-charcoal-800";
+
+        return `
+          <article
+            onclick="openDetailModal(${item.id})"
+            class="card-hover cursor-pointer bg-ivory-50 border ${
+              isSaved
+                ? "border-burgundy-600 ring-1 ring-burgundy-600/20"
+                : "border-ivory-300"
+            } rounded-2xl p-5 shadow-2xs hover:shadow-md flex flex-col justify-between relative"
+          >
+            <div>
+              <!-- Top Row: Category Badge & Duration -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                  ${item.category}
+                </span>
+                <span class="text-[11px] font-medium text-mutedslate bg-ivory-200/80 px-2.5 py-0.5 rounded-md shrink-0">
+                  ${item.duration}
+                </span>
+              </div>
+
+              <!-- Neighborhood -->
+              <div class="flex items-center gap-1 text-xs font-medium text-forest-600 mb-1">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="truncate">${item.neighborhood}</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900 leading-snug mb-2">
+                ${item.title}
+              </h3>
+
+              <!-- Concise Description -->
+              <p class="text-sm text-charcoal-800/90 leading-relaxed mb-3.5">
+                ${item.summary}
+              </p>
+
+              <!-- Key Highlight Box -->
+              <p class="text-xs text-mutedslate bg-ivory-100 border border-ivory-200 rounded-xl px-3 py-2 mb-4">
+                <span class="font-semibold text-charcoal-900">Highlight:</span> ${item.highlights[0]}
+              </p>
+            </div>
+
+            <!-- Footer Metadata & Actions -->
+            <div class="pt-3.5 border-t border-ivory-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-lg">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>${item.datePill}</span>
+                </span>
+
+                ${isSaved && savedDay && savedDay !== "Any Day" ? `
+                  <span class="text-[11px] font-bold text-burgundy-600 bg-burgundy-50 px-2 py-0.5 rounded-md truncate max-w-[165px]">
+                    ${savedDay}
+                  </span>
+                ` : ""}
+              </div>
+
+              <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                <button
+                  type="button"
+                  onclick="openDetailModal(${item.id})"
+                  class="flex-1 bg-ivory-200/80 hover:bg-ivory-200 text-charcoal-900 text-xs font-semibold py-2.5 px-3 rounded-xl transition"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleWishlistItem(${item.id})"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl transition ${
+                    isSaved
+                      ? "bg-burgundy-600 hover:bg-burgundy-700 text-white shadow-2xs"
+                      : "bg-forest-600 hover:bg-forest-700 text-white"
+                  }"
+                >
+                  ${isSaved ? `<span>♥ Saved</span>` : `<span>♡ Save Pick</span>`}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(category) {
+      state.selectedCategory = category;
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    function toggleQuickVibe(vibe) {
+      if (state.selectedVibes.has(vibe)) {
+        state.selectedVibes.delete(vibe);
+      } else {
+        state.selectedVibes.add(vibe);
+      }
+      renderQuickVibes();
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = "All";
+      state.selectedDate = "all";
+      state.selectedVibes.clear();
+      state.searchQuery = "";
+
+      document.getElementById("dateDropdown").value = "all";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+
+      renderCategoryTabs();
+      renderQuickVibes();
+      renderCatalog();
+    }
+
+    /* =====================================================================
+       WISHLIST MANAGEMENT
+    ====================================================================== */
+    function toggleWishlistItem(id, customDay = null) {
+      if (state.wishlist[id]) {
+        delete state.wishlist[id];
+        showToast("Removed from Our Wishlist");
+      } else {
+        state.wishlist[id] = {
+          id,
+          day: customDay || "Any Day",
+          note: ""
+        };
+        showToast("Saved to Our Wishlist!");
+      }
+      persistWishlist();
+      updateWishlistBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+      if (state.activeModalItemId === id) {
+        updateModalFooterControls(id);
+      }
+    }
+
+    function assignWishlistDay(id, day) {
+      if (!state.wishlist[id]) {
+        state.wishlist[id] = { id, day, note: "" };
+      } else {
+        state.wishlist[id].day = day;
+      }
+      persistWishlist();
+      updateWishlistBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+      showToast(day === "Any Day" ? "Set to Any Day (Flexible)" : `Preferred day: ${day}`);
+    }
+
+    function updateWishlistNote(id, noteText) {
+      if (state.wishlist[id]) {
+        state.wishlist[id].note = noteText;
+        persistWishlist();
+      }
+    }
+
+    function updateWishlistBadges() {
+      const count = Object.keys(state.wishlist).length;
+      document.getElementById("mobileWishlistBadge").textContent = count;
+      document.getElementById("desktopWishlistBadge").textContent = count;
+    }
+
+    /* =====================================================================
+       DETAIL MODAL
+    ====================================================================== */
+    function openDetailModal(id) {
+      const item = EXPERIENCES.find(i => i.id === id);
+      if (!item) return;
+
+      state.activeModalItemId = id;
+
+      const badge = document.getElementById("modalCategoryBadge");
+      badge.textContent = item.category;
+      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${CATEGORY_STYLES[item.category] || ""}`;
+
+      document.getElementById("modalNeighborhoodBadge").textContent = item.neighborhood;
+      document.getElementById("modalDurationBadge").textContent = `Typical Pace: ${item.duration}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalFullDescription").textContent = item.fullDescription;
+      document.getElementById("modalSchedule").textContent = item.scheduleDetails;
+      document.getElementById("modalLocation").textContent = item.locationAddress;
+      document.getElementById("modalSetting").textContent = item.setting;
+      document.getElementById("modalTips").textContent = item.tips;
+
+      document.getElementById("modalHighlights").innerHTML = item.highlights
+        .map(h => `<li>${h}</li>`)
+        .join("");
+
+      document.getElementById("modalTags").innerHTML = item.tags
+        .map(t => `<span class="text-xs font-medium bg-ivory-50 border border-ivory-300 text-charcoal-800 px-2.5 py-1 rounded-lg">${t}</span>`)
+        .join("");
+
+      updateModalFooterControls(id);
+
+      document.getElementById("detailModal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function updateModalFooterControls(id) {
+      const isSaved = Boolean(state.wishlist[id]);
+      const daySelect = document.getElementById("modalDaySelect");
+      const saveBtn = document.getElementById("modalSaveBtn");
+
+      daySelect.value = isSaved ? state.wishlist[id].day : "Any Day";
+
+      if (isSaved) {
+        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-burgundy-600 hover:bg-burgundy-700 text-white transition";
+        saveBtn.innerHTML = `<span>♥ Saved in Wishlist (Remove)</span>`;
+      } else {
+        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest-600 hover:bg-forest-700 text-white transition";
+        saveBtn.innerHTML = `<span>♡ Save to Our Wishlist</span>`;
+      }
+    }
+
+    function handleModalDayChange() {
+      const id = state.activeModalItemId;
+      if (!id) return;
+      const selectedDay = document.getElementById("modalDaySelect").value;
+      assignWishlistDay(id, selectedDay);
+      updateModalFooterControls(id);
+    }
+
+    function toggleWishlistFromModal() {
+      const id = state.activeModalItemId;
+      if (!id) return;
+      const selectedDay = document.getElementById("modalDaySelect").value;
+      toggleWishlistItem(id, selectedDay);
+    }
+
+    function closeDetailModal() {
+      state.activeModalItemId = null;
+      document.getElementById("detailModal").classList.add("hidden");
+      if (document.getElementById("wishlistDrawer").classList.contains("hidden") &&
+          document.getElementById("envelopeOverlay").classList.contains("hidden")) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    /* =====================================================================
+       WISHLIST DRAWER
+    ====================================================================== */
+    function toggleWishlistDrawer(open) {
+      const drawer = document.getElementById("wishlistDrawer");
+      cancelClearWishlist();
+      if (open) {
+        renderWishlistDrawer();
+        drawer.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+      } else {
+        drawer.classList.add("hidden");
+        if (document.getElementById("detailModal").classList.contains("hidden") &&
+            document.getElementById("envelopeOverlay").classList.contains("hidden")) {
+          document.body.classList.remove("overflow-hidden");
+        }
+      }
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById("wishlistContent");
+      const countLabel = document.getElementById("drawerCountLabel");
+      const copyBtn = document.getElementById("copyWishlistBtn");
+      const clearBtn = document.getElementById("clearWishlistBtn");
+
+      const savedEntries = Object.values(state.wishlist)
+        .map(entry => ({
+          ...entry,
+          item: EXPERIENCES.find(i => i.id === entry.id)
+        }))
+        .filter(entry => Boolean(entry.item));
+
+      const count = savedEntries.length;
+      countLabel.textContent = `${count} ${count === 1 ? "experience" : "experiences"} saved`;
+      copyBtn.disabled = count === 0;
+      clearBtn.disabled = count === 0;
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-12 h-12 rounded-full bg-ivory-200 text-burgundy-600 flex items-center justify-center mx-auto mb-3 font-serif text-xl font-bold">
+              ♡
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900 mb-1">Your wishlist is empty</h3>
+            <p class="text-xs text-mutedslate leading-relaxed max-w-xs mx-auto">
+              Tap "Save Pick" on any show, glassblowing workshop, escape room, or game night that looks fun—then copy and send your list to Ryan &amp; Emily!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const dayOptions = [
+        "Any Day",
+        "Thu, Dec 24",
+        "Fri, Dec 25",
+        "Sat, Dec 26",
+        "Sun, Dec 27",
+        "Mon, Dec 28",
+        "Tue, Dec 29"
+      ];
+
+      container.innerHTML = savedEntries.map(({ item, day, note }) => `
+        <div class="bg-ivory-50 border border-ivory-300 rounded-xl p-4 shadow-2xs space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-burgundy-600">${item.category}</span>
+              <h4
+                onclick="toggleWishlistDrawer(false); openDetailModal(${item.id});"
+                class="font-serif text-xl font-bold text-charcoal-900 hover:text-burgundy-600 cursor-pointer leading-snug"
+              >
+                ${item.title}
+              </h4>
+              <p class="text-xs text-mutedslate mt-0.5">${item.neighborhood} • ${item.datePill}</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleWishlistItem(${item.id})"
+              class="text-mutedslate hover:text-burgundy-600 p-1 rounded-lg transition"
+              title="Remove pick"
+              aria-label="Remove ${item.title}"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-ivory-200">
+            <label class="text-[11px] font-semibold text-mutedslate">Preferred Day:</label>
+            <select
+              onchange="assignWishlistDay(${item.id}, this.value)"
+              class="bg-white border border-ivory-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25"
+            >
+              ${dayOptions.map(opt => `
+                <option value="${opt}" ${day === opt ? "selected" : ""}>${opt}</option>
+              `).join("")}
+            </select>
+          </div>
+
+          <div>
+            <input
+              type="text"
+              value="${(note || "").replace(/"/g, "&quot;")}"
+              oninput="updateWishlistNote(${item.id}, this.value)"
+              placeholder="Optional note (e.g., 'Would love to do glassblowing!')"
+              class="w-full bg-white border border-ivory-200 rounded-lg px-2.5 py-1.5 text-xs text-charcoal-800 placeholder-mutedslate/60 focus:outline-none focus:border-burgundy-600"
+            />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function requestClearWishlist() {
+      document.getElementById("clearConfirmBar").classList.remove("hidden");
+    }
+
+    function cancelClearWishlist() {
+      document.getElementById("clearConfirmBar").classList.add("hidden");
+    }
+
+    function confirmClearWishlist() {
+      state.wishlist = {};
+      persistWishlist();
+      updateWishlistBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+      cancelClearWishlist();
+      showToast("Wishlist cleared");
+    }
+
+    function copyWishlistToClipboard() {
+      const savedEntries = Object.values(state.wishlist)
+        .map(entry => ({
+          ...entry,
+          item: EXPERIENCES.find(i => i.id === entry.id)
+        }))
+        .filter(entry => Boolean(entry.item));
+
+      if (savedEntries.length === 0) return;
+
+      const dayOrder = [
+        "Thu, Dec 24",
+        "Fri, Dec 25",
+        "Sat, Dec 26",
+        "Sun, Dec 27",
+        "Mon, Dec 28",
+        "Tue, Dec 29",
+        "Any Day"
+      ];
+
+      let lines = [
+        "MOM & DAD'S ST. LOUIS & ST. CHARLES HOLIDAY WISHLIST",
+        "For Ryan & Emily • Dec 24–29, 2026",
+        "------------------------------------------------------------"
+      ];
+
+      dayOrder.forEach(dayKey => {
+        const group = savedEntries.filter(e => e.day === dayKey);
+        if (group.length > 0) {
+          lines.push("");
+          lines.push(`${dayKey.toUpperCase()}:`);
+          group.forEach(({ item, note }) => {
+            const noteSuffix = note && note.trim() ? ` — Note: "${note.trim()}"` : "";
+            lines.push(`• ${item.title} (${item.neighborhood})${noteSuffix}`);
+          });
+        }
+      });
+
+      const formattedText = lines.join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = formattedText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Wishlist copied! Ready to text or email Ryan & Emily.");
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("detailModal").classList.contains("hidden")) {
+          closeDetailModal();
+        } else if (!document.getElementById("wishlistDrawer").classList.contains("hidden")) {
+          toggleWishlistDrawer(false);
+        }
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("overflow-hidden");
+
+      loadWishlist();
+      updateWishlistBadges();
+      renderCategoryTabs();
+      renderQuickVibes();
+      renderCatalog();
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+        renderCatalog();
+      });
+
+      document.getElementById("dateDropdown").addEventListener("change", (e) => {
+        state.selectedDate = e.target.value;
+        renderCatalog();
+      });
+    });
+  </script>
+</body>
+</html>
