@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. Louis & St. Charles Holiday Trip Catalog (Dec 24–29, 2026)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            alabaster: {
+              50: '#FAF8F5',
+              100: '#F3EFE8',
+              200: '#E6E1D8',
+              300: '#D6CFC2',
+            },
+            charcoal: {
+              800: '#2E3430',
+              900: '#1F2421',
+            },
+            mutedslate: '#5A625E',
+            forest: {
+              50: '#EDF4F1',
+              600: '#1E4638',
+              700: '#16362B',
+            },
+            cranberry: {
+              50: '#FBF1F0',
+              600: '#9E3B33',
+              700: '#822F28',
+            },
+            amberwarm: {
+              100: '#FEF3C7',
+              500: '#D97706',
+              800: '#92400E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="bg-alabaster-50 text-charcoal-900 font-sans antialiased selection:bg-forest-600 selection:text-white">
+
+  <!-- Sticky Top Hero Header -->
+  <header class="sticky top-0 z-30 bg-alabaster-50/95 backdrop-blur-md border-b border-alabaster-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand / Hero Intro -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest-600 mb-1">
+              <span class="bg-forest-50 border border-forest-600/20 px-2.5 py-0.5 rounded-full">Dec 24–29, 2026</span>
+              <span class="text-alabaster-300">•</span>
+              <span>St. Louis &amp; St. Charles, MO</span>
+              <span class="text-alabaster-300 hidden sm:inline">•</span>
+              <span class="hidden sm:inline text-mutedslate">4 Adults</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 tracking-tight leading-tight">
+              St. Louis &amp; St. Charles Holiday Trip Catalog
+            </h1>
+            <p class="text-xs sm:text-sm text-mutedslate mt-1">
+              Browse, filter, and favorite anything that looks fun—no need to lock in a schedule yet.
+            </p>
+          </div>
+
+          <!-- Mobile Favorites Button -->
+          <button
+            type="button"
+            onclick="toggleShortlistDrawer(true)"
+            class="lg:hidden inline-flex items-center gap-2 bg-charcoal-900 hover:bg-charcoal-800 text-white font-semibold px-4 py-2.5 rounded-xl shadow-xs transition active:scale-95 shrink-0"
+            aria-label="Open Saved Favorites"
+          >
+            <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span>Favorites</span>
+            <span id="mobileShortlistBadge" class="bg-cranberry-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+
+        <!-- Search Bar + Desktop Favorites Button -->
+        <div class="flex items-center gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 lg:w-80">
+            <svg class="w-4 h-4 text-mutedslate absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search glassblowing, escape rooms, shows..."
+              class="w-full pl-10 pr-9 py-2.5 bg-white border border-alabaster-200 rounded-xl text-sm text-charcoal-900 placeholder-mutedslate/70 focus:outline-none focus:ring-2 focus:ring-forest-600/30 focus:border-forest-600 transition"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mutedslate hover:text-charcoal-900 p-1"
+              title="Clear search"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleShortlistDrawer(true)"
+            class="hidden lg:inline-flex items-center gap-2.5 bg-charcoal-900 hover:bg-charcoal-800 text-white font-semibold px-5 py-2.5 rounded-xl shadow-xs transition active:scale-95 shrink-0"
+          >
+            <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span>Saved Favorites</span>
+            <span id="desktopShortlistBadge" class="bg-cranberry-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills (Horizontal Scroll on Mobile) -->
+      <nav id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-1" aria-label="Activity categories">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Multi-Faceted Filter Bar -->
+    <section class="bg-alabaster-100 border border-alabaster-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-2xs space-y-4">
+      <!-- Date Availability Pills -->
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-wider text-mutedslate mb-2">
+          Date Availability (Dec 24–29, 2026)
+        </span>
+        <div id="datePillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Area Dropdown + Quick Vibe Toggles -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-1">
+        <div class="lg:col-span-4">
+          <label for="areaFilter" class="block text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1.5">
+            Area / Neighborhood
+          </label>
+          <select
+            id="areaFilter"
+            class="w-full bg-white border border-alabaster-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-forest-600/30 focus:border-forest-600"
+          >
+            <option value="all">All Areas (STL &amp; St. Charles)</option>
+            <option value="St. Charles / St. Peters">St. Charles / St. Peters</option>
+            <option value="Downtown & Midtown STL">Downtown &amp; Midtown STL</option>
+            <option value="Central West End / Delmar Loop">Central West End / Delmar Loop</option>
+            <option value="South STL & Forest Park">South STL &amp; Forest Park</option>
+            <option value="West County / Chesterfield">West County / Chesterfield</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-8">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1.5">
+            Quick Vibe &amp; Logistics Toggles
+          </span>
+          <div id="quickTagContainer" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Status & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-alabaster-200 text-xs text-mutedslate">
+        <p id="resultsCountText" class="font-medium">Showing all 33 curated options</p>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          onclick="resetAllFilters()"
+          class="hidden text-cranberry-600 hover:text-cranberry-700 font-semibold underline underline-offset-2"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+      <!-- Cards rendered dynamically by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden text-center py-16 px-4 bg-white border border-alabaster-200 rounded-2xl">
+      <div class="w-12 h-12 rounded-full bg-alabaster-100 text-mutedslate flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-xl font-semibold text-charcoal-900 mb-1">No matching activities found</h3>
+      <p class="text-sm text-mutedslate max-w-md mx-auto mb-4">
+        Try clearing a date or vibe filter—several venues take a break on Christmas Day (Dec 25) or Mondays (Dec 28).
+      </p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="inline-flex items-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition"
+      >
+        Show All Options
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-alabaster-200 text-xs text-mutedslate flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p>Curated for 4 adults • Dec 24–29, 2026 • St. Louis &amp; St. Charles, MO</p>
+    <p>Save favorites to build a shareable family list whenever everyone is ready.</p>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div
+    id="detailModal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-xs transition-opacity" onclick="closeDetailModal()"></div>
+
+    <!-- Modal Container -->
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-2xl bg-alabaster-50 border border-alabaster-300 rounded-2xl shadow-2xl overflow-hidden transform transition-all">
+        <!-- Top Modal Header -->
+        <div class="bg-white px-6 py-5 border-b border-alabaster-200 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+              <span id="modalAreaBadge" class="text-xs font-medium text-mutedslate bg-alabaster-100 px-2.5 py-0.5 rounded-full"></span>
+              <span id="modalDurationBadge" class="text-xs font-semibold text-charcoal-800 bg-alabaster-100 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <h2 id="modalTitle" class="font-serif text-2xl font-bold text-charcoal-900 leading-snug"></h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeDetailModal()"
+            class="p-2 rounded-xl text-mutedslate hover:text-charcoal-900 hover:bg-alabaster-100 transition"
+            aria-label="Close modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 space-y-5 max-h-[72vh] overflow-y-auto">
+          <p id="modalFullDescription" class="text-sm sm:text-base text-charcoal-800 leading-relaxed"></p>
+
+          <!-- Key Info Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-white border border-alabaster-200 rounded-xl p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-forest-600 mb-1">Holiday Schedule &amp; Hours</div>
+              <p id="modalSchedule" class="text-sm text-charcoal-800 font-medium"></p>
+            </div>
+            <div class="bg-white border border-alabaster-200 rounded-xl p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-forest-600 mb-1">Location &amp; Setting</div>
+              <p id="modalLocation" class="text-sm text-charcoal-800 font-medium"></p>
+              <p id="modalSetting" class="text-xs text-mutedslate mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="bg-white border border-alabaster-200 rounded-xl p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-forest-600 mb-2">Experience Highlights</div>
+            <ul id="modalHighlights" class="space-y-1.5 text-sm text-charcoal-800 list-disc list-inside"></ul>
+          </div>
+
+          <!-- Practical Logistics & Tips -->
+          <div class="bg-alabaster-100 border border-alabaster-200 rounded-xl p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-1.5 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amberwarm-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+              </svg>
+              <span>Group Tip (For 4 Adults)</span>
+            </div>
+            <p id="modalTips" class="text-sm text-charcoal-800 leading-relaxed"></p>
+          </div>
+
+          <!-- Tags -->
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Modal Footer Controls -->
+        <div class="bg-white px-6 py-4 border-t border-alabaster-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label for="modalDaySelect" class="text-xs font-semibold text-mutedslate whitespace-nowrap">Target Day:</label>
+            <select
+              id="modalDaySelect"
+              onchange="handleModalDayChange()"
+              class="bg-alabaster-50 border border-alabaster-200 rounded-xl px-3 py-2 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-forest-600/30"
+            >
+              <option value="Unassigned">Unassigned (Decide Later)</option>
+              <option value="Thu, Dec 24">Thu, Dec 24 (Christmas Eve)</option>
+              <option value="Fri, Dec 25">Fri, Dec 25 (Christmas Day)</option>
+              <option value="Sat, Dec 26">Sat, Dec 26</option>
+              <option value="Sun, Dec 27">Sun, Dec 27</option>
+              <option value="Mon, Dec 28">Mon, Dec 28</option>
+              <option value="Tue, Dec 29">Tue, Dec 29</option>
+            </select>
+          </div>
+
+          <button
+            id="modalSaveBtn"
+            type="button"
+            onclick="toggleShortlistFromModal()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition"
+          >
+            <!-- Populated dynamically -->
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Saved Favorites Drawer -->
+  <div
+    id="shortlistDrawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+  >
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-xs transition-opacity" onclick="toggleShortlistDrawer(false)"></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-alabaster-50 shadow-2xl border-l border-alabaster-300 flex flex-col h-full">
+        <!-- Drawer Header -->
+        <div class="bg-white px-6 py-5 border-b border-alabaster-200 flex items-center justify-between">
+          <div>
+            <h2 id="drawerTitle" class="font-serif text-xl font-bold text-charcoal-900">Saved Favorites</h2>
+            <p class="text-xs text-mutedslate mt-0.5">Collect ideas now &amp; share your list with the family</p>
+          </div>
+          <button
+            type="button"
+            onclick="toggleShortlistDrawer(false)"
+            class="p-2 rounded-xl text-mutedslate hover:text-charcoal-900 hover:bg-alabaster-100 transition"
+            aria-label="Close Saved Favorites"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div id="shortlistContent" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="bg-white p-5 border-t border-alabaster-200 space-y-2.5">
+          <button
+            id="copyShortlistBtn"
+            type="button"
+            onclick="copyShortlistToClipboard()"
+            class="w-full inline-flex items-center justify-center gap-2 bg-forest-600 hover:bg-forest-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl shadow-xs transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Favorites List to Share</span>
+          </button>
+
+          <div class="flex items-center justify-between pt-1">
+            <span id="drawerCountLabel" class="text-xs font-medium text-mutedslate">0 items saved</span>
+            <button
+              id="clearShortlistBtn"
+              type="button"
+              onclick="requestClearShortlist()"
+              class="text-xs font-semibold text-cranberry-600 hover:text-cranberry-700 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Clear Favorites
+            </button>
+          </div>
+
+          <!-- Inline confirmation bar -->
+          <div id="clearConfirmBar" class="hidden bg-cranberry-50 border border-cranberry-600/20 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-cranberry-700">Remove all saved favorites?</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="cancelClearShortlist()" class="px-2.5 py-1 rounded-lg bg-white border border-alabaster-200 text-charcoal-800 font-semibold">Cancel</button>
+              <button type="button" onclick="confirmClearShortlist()" class="px-2.5 py-1 rounded-lg bg-cranberry-600 text-white font-semibold">Yes, Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 transition-all"
+    role="status"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+    </svg>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    /**
+     * 33 curated St. Louis & St. Charles activities for Dec 24–29, 2026.
+     * Contains ZERO dollar signs, price figures, or cost tiers.
+     */
+    const CATALOG_ITEMS = [
+      // 1. Classes & Workshops (5)
+      {
+        id: 1,
+        title: "Third Degree Glass Factory Private Workshop",
+        category: "Classes & Workshops",
+        area: "Central West End / Delmar Loop",
+        neighborhood: "Delmar Loop / CWE",
+        duration: "2–2.5 Hours",
+        summary: "Work directly with a glass artist in a private 2.5-hour hot-shop glassblowing session or 2-hour kiln-fused glass workshop making ornaments, tumblers, or tiles.",
+        fullDescription: "Located in the Delmar Loop corridor, Third Degree Glass Factory offers private hands-on studio workshops tailored for groups of up to four. Choose between molten hot-shop glassblowing or a kiln-fused glass class where everyone designs colorful glass keepsakes from scratch.",
+        highlights: [
+          "Private instruction tailored to a group of four",
+          "Choice of molten glassblowing or kiln-fused glass design",
+          "Create custom ornaments, paperweights, tumblers, or a group tile quilt"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Available Dec 26–29 by private advance reservation (typically closed Dec 24–25).",
+        locationAddress: "5200 Delmar Blvd, St. Louis, MO 63108",
+        setting: "Indoor • Working Glass Studio",
+        tags: ["Indoor", "Advance Booking", "Hands-On Maker"],
+        tips: "Finished glass pieces require 7 days in the annealing kiln to cool slowly—ask the studio to ship your creations home when you book."
+      },
+      {
+        id: 2,
+        title: "Kitchen Social Cooking Class",
+        category: "Classes & Workshops",
+        area: "West County / Chesterfield",
+        neighborhood: "Chesterfield",
+        duration: "2.5 Hours",
+        summary: "Chef-led hands-on cooking sessions on Saturday, Dec 26 where everyone preps and cooks together at shared stations before sitting down to dine.",
+        fullDescription: "Set in Chesterfield midway between St. Louis and St. Charles, Kitchen Social hosts interactive culinary classes designed for social groups. On Saturday, December 26, choose between 'La Dolce Vita Lunch' (11:00 AM–1:30 PM) or 'Filet, Lobster & Stout' (6:30 PM–9:00 PM).",
+        highlights: [
+          "Collaborative prep and cooking at shared stations",
+          "Sat Dec 26 options: La Dolce Vita Lunch (11:00 AM) or Filet, Lobster & Stout (6:30 PM)",
+          "Sit-down multi-course meal together afterward"
+        ],
+        datePill: "Sat, Dec 26",
+        availableDates: ["Dec 26"],
+        scheduleDetails: "Sat, Dec 26: 11:00 AM–1:30 PM (Lunch) & 6:30 PM–9:00 PM (Dinner).",
+        locationAddress: "17049 N Outer 40 Rd, Chesterfield, MO 63005",
+        setting: "Indoor • Teaching Kitchen",
+        tags: ["Indoor", "Advance Booking", "Hands-On Maker", "Evening Activity"],
+        tips: "Reserve all four spots together early, as holiday-week Saturday sessions regularly fill up."
+      },
+      {
+        id: 3,
+        title: "The Candle Fusion Studio",
+        category: "Classes & Workshops",
+        area: "Downtown & Midtown STL",
+        neighborhood: "City Foundry STL & Chesterfield",
+        duration: "45–60 Mins + Cooling",
+        summary: "Blend custom fragrances from more than 100 scent oils—from campfire and leather to spiced vanilla—and hand-pour natural soy candles.",
+        fullDescription: "Available at both City Foundry STL in Midtown and The District in Chesterfield, this interactive candle bar guides your group through testing over 100 fragrance oils to invent a signature scent blend and pour your own soy candle.",
+        highlights: [
+          "Over 100 fragrance oils to test and blend",
+          "Hand-pour custom soy candles or room sprays",
+          "Steps away from City Foundry food hall and shops while candles set"
+        ],
+        datePill: "Sat Dec 26 – Sun Dec 27",
+        availableDates: ["Dec 26", "Dec 27"],
+        scheduleDetails: "Open Sat, Dec 26 & Sun, Dec 27 (closed Mondays & Tuesdays, including Dec 28–29).",
+        locationAddress: "3730 Foundry Way, St. Louis, MO 63110 (Midtown) & Chesterfield",
+        setting: "Indoor • Fragrance & Pouring Bar",
+        tags: ["Indoor", "Hands-On Maker"],
+        tips: "Candles take roughly 2 hours to cool and solidify—pour first, then grab lunch or dinner next door at City Foundry Food Hall before picking them up."
+      },
+      {
+        id: 4,
+        title: "Drip Team Prints Rug Tufting Workshop",
+        category: "Classes & Workshops",
+        area: "South STL & Forest Park",
+        neighborhood: "South St. Louis",
+        duration: "2.5–3 Hours",
+        summary: "Use an electric tufting gun to punch colorful yarn into a stretched backing frame and create a custom rug or textured wall hanging.",
+        fullDescription: "A lively, tactile fiber-arts studio experience in South St. Louis. Instructors walk beginners through projecting an outline, operating the tufting gun safely, and finishing the backing so everyone walks away with a custom piece.",
+        highlights: [
+          "Beginner-friendly instruction with electric tufting guns",
+          "Wide palette of yarn colors and custom outline projection",
+          "Take home a finished custom rug or wall hanging"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Sessions available Dec 26–29; advance booking required to prep frames.",
+        locationAddress: "South St. Louis, MO",
+        setting: "Indoor • Art Studio",
+        tags: ["Indoor", "Advance Booking", "Hands-On Maker"],
+        tips: "Pick simple, bold shapes or initials for your rug design ahead of time so you have plenty of time to finish and trim."
+      },
+      {
+        id: 5,
+        title: "Woodcraft of St. Louis Woodworking & Turning",
+        category: "Classes & Workshops",
+        area: "West County / Chesterfield",
+        neighborhood: "Maryland Heights",
+        duration: "2.5–3 Hours",
+        summary: "Beginner woodworking and wood-lathe turning classes where small groups shape custom wooden bowls, pens, or cutting boards.",
+        fullDescription: "Located off I-270 in Maryland Heights, Woodcraft's workshop classroom offers hands-on instruction with lathes and shop tools. Ideal if anyone in your group loves making practical keepsakes out of hardwood.",
+        highlights: [
+          "Hands-on guidance with wood lathes and shop tools",
+          "Beginner-paced small-group format",
+          "Craft custom hardwood bowls, pens, or boards"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Check holiday-week schedule Dec 26–29 (closed Dec 25); advance holiday booking required.",
+        locationAddress: "2077 Congressional Dr, St. Louis, MO 63146",
+        setting: "Indoor • Woodshop Classroom",
+        tags: ["Indoor", "Advance Booking", "Hands-On Maker"],
+        tips: "Call ahead to confirm seat availability for four or inquire about a private small-group turning session."
+      },
+
+      // 2. Escape Rooms & Arenas (6)
+      {
+        id: 6,
+        title: "AMPLFY Games Interactive Challenge Arena",
+        category: "Escape Rooms & Arenas",
+        area: "St. Charles / St. Peters",
+        neighborhood: "St. Charles",
+        duration: "60, 90, or 120 Mins",
+        summary: "Live RFID-wristband interactive challenge arena built specifically for teams of 2–4 moving freely between physical, mental, and skill rooms.",
+        fullDescription: "Sister venue to Deadlock Escape in St. Charles, AMPLFY Games replaces a single locked room with an entire arena of bite-sized, high-energy challenge rooms. Your team of four chooses 60, 90, or 120 minutes to crack patterns, test coordination, and rack up high scores.",
+        highlights: [
+          "Built specifically for teams of 2 to 4 players",
+          "RFID wristbands track progress across dozens of mini-rooms",
+          "Mix of logic puzzles, coordination games, and skill challenges"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Dec 26–29 (confirm Christmas Eve hours if visiting Dec 24; closed Dec 25).",
+        locationAddress: "St. Charles, MO",
+        setting: "Indoor • Interactive Challenge Arena",
+        tags: ["Indoor", "Advance Booking", "Puzzle / Tabletop"],
+        tips: "Wear comfortable sneakers—some rooms involve light agility alongside logic puzzles."
+      },
+      {
+        id: 7,
+        title: "Mastermind Room Escape — 2026 Holiday Rooms",
+        category: "Escape Rooms & Arenas",
+        area: "St. Charles / St. Peters",
+        neighborhood: "St. Charles & Downtown STL Pop-Up",
+        duration: "60 Minutes",
+        summary: "Private 60-minute holiday puzzle rooms including 'Christmas Vacation', 'Home Alone', 'Elf Escape', and 'Save the Mean One'.",
+        fullDescription: "Featuring four dedicated 2026 holiday-themed escape rooms across St. Charles and Downtown St. Louis, all experiences are private to your group and focus on clever puzzles rather than scares.",
+        highlights: [
+          "Four festive storylines: Christmas Vacation, Home Alone, Elf Escape & Save the Mean One",
+          "100% private bookings for your group of four",
+          "Non-scary, puzzle-forward room designs"
+        ],
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Open Sat Dec 26, Sun Dec 27 & Tue Dec 29 (closed Mon Dec 28 & Christmas Day).",
+        locationAddress: "St. Charles & Downtown St. Louis Locations",
+        setting: "Indoor • Private Escape Rooms",
+        tags: ["Indoor", "Advance Booking", "Puzzle / Tabletop"],
+        tips: "'Home Alone' (medium-to-advanced) and the new 'Christmas Vacation' room (medium) are great matches for four adults."
+      },
+      {
+        id: 8,
+        title: "Deadlock Escape",
+        category: "Escape Rooms & Arenas",
+        area: "St. Charles / St. Peters",
+        neighborhood: "St. Charles & St. Louis",
+        duration: "60 Minutes",
+        summary: "High-production private escape rooms featuring hidden passages, trap doors, and tactile multi-room puzzles rather than standard padlocks.",
+        fullDescription: "Known locally for theatrical set builds and non-horror mystery storylines, Deadlock Escape immerses teams of four in multi-chamber adventures where solving mechanisms physically opens new spaces.",
+        highlights: [
+          "High-production theatrical sets with hidden passages",
+          "Tactile, mechanical puzzles over basic combination locks",
+          "Private room guarantee for your group"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open daily Dec 26–29; book time slots online in advance.",
+        locationAddress: "St. Charles & St. Louis, MO",
+        setting: "Indoor • Multi-Room Escape Experience",
+        tags: ["Indoor", "Advance Booking", "Puzzle / Tabletop"],
+        tips: "Every booking is automatically private, so it will just be the four of you."
+      },
+      {
+        id: 9,
+        title: "The Lemp Mansion Escape Room",
+        category: "Escape Rooms & Arenas",
+        area: "South STL & Forest Park",
+        neighborhood: "Benton Park, STL",
+        duration: "60 Minutes",
+        summary: "Atmospheric private escape experience set inside an actual 1860s historic St. Louis mansion rather than a commercial storefront.",
+        fullDescription: "Combining authentic 19th-century mansion architecture in Benton Park with classic escape-room clue solving, this private experience gives your group a memorable historic setting right near Soulard.",
+        highlights: [
+          "Set inside a genuine 1860s historic St. Louis mansion",
+          "Private group puzzle-solving experience",
+          "Minutes from Soulard dining and board game cafes"
+        ],
+        datePill: "Sat Dec 26 – Sun Dec 27",
+        availableDates: ["Dec 26", "Dec 27"],
+        scheduleDetails: "Best scheduled Fri–Sun afternoons and evenings (target Dec 26–27 during your trip).",
+        locationAddress: "3322 DeMenil Pl, St. Louis, MO 63118",
+        setting: "Indoor • Historic 1860s Mansion",
+        tags: ["Indoor", "Advance Booking", "Puzzle / Tabletop"],
+        tips: "Easy to pair with dinner or board games nearby in Soulard."
+      },
+      {
+        id: 10,
+        title: "Adventures of Intrigue",
+        category: "Escape Rooms & Arenas",
+        area: "South STL & Forest Park",
+        neighborhood: "South City STL",
+        duration: "60–90 Mins (Self-Paced)",
+        summary: "A 9,500-square-foot open-concept tabletop-style mystery quest across richly themed sets with no locked doors or 60-minute countdown timers.",
+        fullDescription: "Built for people who love board games and storytelling without the stress of a countdown clock, Adventures of Intrigue lets your group wander freely through interconnected rooms gathering clues and solving tactile mysteries at your own pace.",
+        highlights: [
+          "No locked doors and no stressful 60-minute countdown timer",
+          "9,500 sq ft of interconnected storybook and detective sets",
+          "Includes seasonal winter holiday mysteries"
+        ],
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Open Sat Dec 26 (11 AM–9 PM), Sun Dec 27 (11 AM–6 PM) & Tue Dec 29 (3–9 PM). Closed Mon Dec 28.",
+        locationAddress: "2400 S Jefferson Ave, St. Louis, MO 63104",
+        setting: "Indoor • Open-Concept Mystery Arena",
+        tags: ["Indoor", "Puzzle / Tabletop"],
+        tips: "Ideal if anyone in your group prefers relaxed exploration over high-pressure timers."
+      },
+      {
+        id: 11,
+        title: "St. Louis Game Show & Escape at St. Louis Escape",
+        category: "Escape Rooms & Arenas",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Soulard, STL",
+        duration: "60–120 Minutes",
+        summary: "A 60-minute live-hosted TV-style game show arena with wheel spins, buzzer trivia, and mini-games—plus themed escape rooms and 80s blacklight mini golf.",
+        fullDescription: "Step up to real podiums as a live emcee runs your group through classic game-show rounds, dice rolls, and surprise mini-games. Housed inside the St. Louis Escape complex in Soulard, you can easily stack it with blacklight mini golf or an escape room.",
+        highlights: [
+          "Live-hosted 60-minute TV game show studio with podiums and wheel spins",
+          "Eight theatrical escape rooms in the same building",
+          "1980s blacklight indoor mini golf on-site"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Regular bookings Sat–Sun (Dec 26–27); private group bookings available Mon–Tue (Dec 28–29).",
+        locationAddress: "1517 S 8th St, St. Louis, MO 63104",
+        setting: "Indoor • Live Game Show & Escape Complex",
+        tags: ["Indoor", "Advance Booking", "Puzzle / Tabletop"],
+        tips: "Located right next to Pieces Board Game Bar—makes an effortless Soulard game afternoon."
+      },
+
+      // 3. Games & Active Outings (4)
+      {
+        id: 12,
+        title: "Pieces Board Game Bar & Restaurant",
+        category: "Games & Active Outings",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Soulard, STL",
+        duration: "2–3 Hours",
+        summary: "Explore a library of 800+ board games with game librarians to teach the rules, alongside a full menu, weekend brunch, and craft mocktails.",
+        fullDescription: "A standout spot in historic Soulard for board game lovers. Whether her mom wants a quick party game or a deeper 4-player strategy title, the staff handles recommendations and rules explanations while you enjoy full meals, weekend brunch, or zero-proof mocktails.",
+        highlights: [
+          "Library of 800+ board and card games",
+          "On-staff game librarians recommend games and teach the rules",
+          "Full comfort-food menu, weekend brunch, and craft mocktails"
+        ],
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Sat Dec 26 (10 AM–1 AM), Sun Dec 27 (10 AM–10 PM), Tue Dec 29 (4–10:30 PM). Closed Dec 25 & Mon Dec 28.",
+        locationAddress: "1535 S 8th St, St. Louis, MO 63104",
+        setting: "Indoor • Tabletop Cafe & Restaurant",
+        tags: ["Indoor", "Puzzle / Tabletop"],
+        tips: "Join their live Yelp waitlist before heading over on Saturday or Sunday afternoon."
+      },
+      {
+        id: 13,
+        title: "Miniature Market Cave Springs Superstore",
+        category: "Games & Active Outings",
+        area: "St. Charles / St. Peters",
+        neighborhood: "St. Peters / St. Charles",
+        duration: "1–2 Hours",
+        summary: "Browse walls of board games, card games, and puzzles at one of the region's largest tabletop superstores, complete with open play tables.",
+        fullDescription: "Just minutes from St. Charles, this massive tabletop retail hub is paradise for board game fans. Pick out a brand-new strategy or party game to bring back for the evenings, or unbox it right away at their open play tables.",
+        highlights: [
+          "Massive selection of modern board games, card games, and puzzles",
+          "Open play tables to test out a new game on-site",
+          "Convenient stop while in St. Charles"
+        ],
+        datePill: "Dec 26–29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Mon–Sat 11:00 AM–10:00 PM, Sun 11:00 AM–6:00 PM (closed Dec 25; reduced hours Dec 24).",
+        locationAddress: "1077 Cave Springs Blvd, St. Peters, MO 63376",
+        setting: "Indoor • Tabletop Superstore & Play Space",
+        tags: ["Indoor", "Puzzle / Tabletop"],
+        tips: "Great low-key daytime stop if you are already out in St. Charles."
+      },
+      {
+        id: 14,
+        title: "Puttshack Tech-Infused Mini Golf",
+        category: "Games & Active Outings",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Midtown STL (City Foundry)",
+        duration: "60–90 Minutes",
+        summary: "Sensor-tracked tech-infused indoor mini golf across four 9-hole courses with automatic scoring, trivia points, shareable food, and zero-proof drinks.",
+        fullDescription: "Located at City Foundry STL, Puttshack elevates mini golf with trackable golf balls that award bonus points and trivia challenges across four themed 9-hole courses—fun for both competitive players and casual putters.",
+        highlights: [
+          "Trackable smart balls auto-score trick shots and trivia bonuses",
+          "Four distinct themed 9-hole indoor courses",
+          "Full lounge menu with shareable plates and zero-proof drinks"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Thu Dec 24 (until 5:00 PM) and daily Dec 26–29 (closed Dec 25).",
+        locationAddress: "3730 Foundry Way, St. Louis, MO 63110",
+        setting: "Indoor • High-Tech Mini Golf & Lounge",
+        tags: ["Indoor", "Advance Booking", "Puzzle / Tabletop"],
+        tips: "Reserve a tee time online ahead of time, especially for Friday–Sunday afternoons and evenings."
+      },
+      {
+        id: 15,
+        title: "Topgolf Chesterfield",
+        category: "Games & Active Outings",
+        area: "West County / Chesterfield",
+        neighborhood: "Chesterfield (Near St. Charles)",
+        duration: "2 Hours",
+        summary: "Climate-controlled, heated hitting bays with microchipped ball target games like Angry Birds and TopPressure suitable for all skill levels.",
+        fullDescription: "Just 15 minutes south of St. Charles, Topgolf's overhead heaters keep bays comfortable in late December while point-scoring target games level the playing field between avid golfers and first-timers.",
+        highlights: [
+          "Overhead heaters keep private bays warm in winter",
+          "Interactive target games (Angry Birds, TopPressure) suit all skill levels",
+          "Full table food and beverage service right in your bay"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open daily from 10:00 AM into the evening on Dec 24 and Dec 26–29 (closed Dec 25).",
+        locationAddress: "16851 N Outer 40 Rd, Chesterfield, MO 63005",
+        setting: "Heated Covered Bays • Social Range",
+        tags: ["Advance Booking", "Evening Activity"],
+        tips: "Reserve a bay online 1–2 days ahead to skip holiday-week waitlists."
+      },
+
+      // 4. Shows & Sports (5)
+      {
+        id: 16,
+        title: "\"The Great Gatsby\" at The Fabulous Fox",
+        category: "Shows & Sports",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Grand Center, STL",
+        duration: "2.5 Hours",
+        summary: "Touring Broadway Jazz Age musical inside a restored 1929 movie palace, plus optional Saturday morning guided architecture tours.",
+        fullDescription: "Experience a full-scale Broadway touring production set inside St. Louis's ornate Siamese-Byzantine theatre landmark. Performances run on Christmas Eve afternoon and throughout Dec 26–29, with behind-the-scenes architecture tours on Saturday morning.",
+        highlights: [
+          "Full-scale Broadway touring production of The Great Gatsby",
+          "Ornate 1929 restored movie palace setting",
+          "Optional guided architecture tours on Sat Dec 26 at 10:00 & 10:30 AM"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Thu Dec 24 (1:00 PM) & Sat Dec 26–Tue Dec 29 (matinee/evening; dark Dec 25).",
+        locationAddress: "527 N Grand Blvd, St. Louis, MO 63103",
+        setting: "Indoor • Historic Broadway Theatre",
+        tags: ["Indoor", "Advance Booking", "Evening Activity"],
+        tips: "Orchestra and Dress Circle seats offer effortless sightlines with minimal stairs."
+      },
+      {
+        id: 17,
+        title: "Brian Regan at Helium Comedy Club",
+        category: "Shows & Sports",
+        area: "South STL & Forest Park",
+        neighborhood: "Richmond Heights, STL",
+        duration: "90 Minutes",
+        summary: "Clean stand-up comedy headliner on Sunday, Dec 27 at 7:00 PM—an easy, universally funny night out for couples and parents.",
+        fullDescription: "One of touring comedy's most beloved clean stand-up headliners performs at Helium Comedy Club inside the St. Louis Galleria, featuring table seating and full food and drink service.",
+        highlights: [
+          "Universally relatable, clean stand-up comedy",
+          "Intimate club table seating with full food and drink service",
+          "Convenient central location at St. Louis Galleria"
+        ],
+        datePill: "Sun, Dec 27 • 7:00 PM",
+        availableDates: ["Dec 27"],
+        scheduleDetails: "Sunday, December 27 at 7:00 PM (doors typically open 60 minutes prior).",
+        locationAddress: "1151 St Louis Galleria St, St. Louis, MO 63117",
+        setting: "Indoor • Comedy Club",
+        tags: ["Indoor", "Advance Booking", "Evening Activity"],
+        tips: "Arrive 45 minutes early for the best table placement within your seating section."
+      },
+      {
+        id: 18,
+        title: "El Monstero at The Pageant",
+        category: "Shows & Sports",
+        area: "Central West End / Delmar Loop",
+        neighborhood: "Delmar Loop, STL",
+        duration: "2.5–3 Hours",
+        summary: "St. Louis's theatrical Pink Floyd tribute show featuring a full band, lasers, aerialists, and reserved balcony seating on Saturday, Dec 26.",
+        fullDescription: "An annual St. Louis holiday-week concert tradition at The Pageant in the Delmar Loop, celebrated for arena-caliber lighting, theatrical visuals, and faithful musicianship.",
+        highlights: [
+          "Theatrical live rock production with lasers and aerialists",
+          "Tiered balcony offers reserved seating with unobstructed views",
+          "Surrounded by Delmar Loop dinner spots"
+        ],
+        datePill: "Sat, Dec 26 • 8:00 PM",
+        availableDates: ["Dec 26"],
+        scheduleDetails: "Saturday, December 26 at 8:00 PM.",
+        locationAddress: "6161 Delmar Blvd, St. Louis, MO 63112",
+        setting: "Indoor • Concert Venue",
+        tags: ["Indoor", "Advance Booking", "Evening Activity"],
+        tips: "Select reserved seats in the tiered balcony so everyone has a comfortable seat and clear sightline."
+      },
+      {
+        id: 19,
+        title: "\"A Charlie Brown Christmas: Live on Stage\" at Powell Hall",
+        category: "Shows & Sports",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Grand Center, STL",
+        duration: "90 Minutes",
+        summary: "Live actors perform the classic holiday story accompanied by a three-piece jazz trio playing Vince Guaraldi's iconic score on Sunday, Dec 27.",
+        fullDescription: "Hosted in the newly renovated 1925 symphony landmark Powell Hall at the Jack C. Taylor Music Center, this charming stage adaptation pairs nostalgic holiday storytelling with a live jazz trio.",
+        highlights: [
+          "Live three-piece jazz band performing Vince Guaraldi's score",
+          "Experience the acoustics of renovated 1925 Powell Hall",
+          "Choice of 3:00 PM matinee or 7:00 PM evening show"
+        ],
+        datePill: "Sun, Dec 27 • 3 PM & 7 PM",
+        availableDates: ["Dec 27"],
+        scheduleDetails: "Sunday, December 27 with performances at 3:00 PM and 7:00 PM.",
+        locationAddress: "718 N Grand Blvd, St. Louis, MO 63103",
+        setting: "Indoor • Renovated Symphony Hall",
+        tags: ["Indoor", "Advance Booking", "Evening Activity"],
+        tips: "The 3:00 PM matinee leaves plenty of time for a relaxed Grand Center or Midtown dinner."
+      },
+      {
+        id: 20,
+        title: "St. Louis Blues vs. New York Rangers at Enterprise Center",
+        category: "Shows & Sports",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Downtown STL",
+        duration: "2.5–3 Hours",
+        summary: "Catch an NHL Original Six matchup with a convenient 4:00 PM Sunday afternoon puck drop in downtown St. Louis.",
+        fullDescription: "Watch the St. Louis Blues take on the New York Rangers at Enterprise Center. The 4:00 PM start makes it easy for four adults to enjoy live hockey while leaving the evening open for dinner.",
+        highlights: [
+          "Sunday 4:00 PM afternoon start time",
+          "High-energy NHL atmosphere against the New York Rangers",
+          "Two blocks from St. Louis Union Station"
+        ],
+        datePill: "Sun, Dec 27 • 4:00 PM",
+        availableDates: ["Dec 27"],
+        scheduleDetails: "Sunday, December 27 at 4:00 PM.",
+        locationAddress: "1401 Clark Ave, St. Louis, MO 63103",
+        setting: "Indoor • NHL Arena",
+        tags: ["Indoor", "Advance Booking"],
+        tips: "Pair with St. Louis Union Station right down the street before or after the game."
+      },
+
+      // 5. Holiday Lights (7)
+      {
+        id: 21,
+        title: "St. Charles Christmas Traditions",
+        category: "Holiday Lights",
+        area: "St. Charles / St. Peters",
+        neighborhood: "St. Charles Historic District",
+        duration: "1.5–2 Hours",
+        summary: "Closing day on Thursday, Dec 24 featuring Victorian carolers, historical characters, and roasted chestnuts along brick riverfront streets.",
+        fullDescription: "Brick-lined Main Street comes alive with Victorian carolers, historical holiday characters, outdoor roasted chestnut vendors, and festive storefronts on Christmas Eve.",
+        highlights: [
+          "Costumed Victorian carolers and historical holiday characters",
+          "Roasted chestnuts and warm seasonal drinks outdoors",
+          "Easy, flat walking along brick-lined riverfront blocks"
+        ],
+        datePill: "Thu, Dec 24 • Daytime",
+        availableDates: ["Dec 24"],
+        scheduleDetails: "Thursday, December 24 (final day of the 2026 festival; plan an early afternoon visit).",
+        locationAddress: "S Main St, St. Charles, MO 63301",
+        setting: "Outdoor • Brick Historic Main Street",
+        tags: [],
+        tips: "Visit earlier in the day on Dec 24 before independent shops wrap up for Christmas Eve afternoon."
+      },
+      {
+        id: 22,
+        title: "Garden Glow at Missouri Botanical Garden",
+        category: "Holiday Lights",
+        area: "South STL & Forest Park",
+        neighborhood: "Shaw / South STL",
+        duration: "1.5–2 Hours",
+        summary: "Over two million lights across paved garden paths nightly from 5:00 PM on Dec 26–29, paired with interactive displays and hot cocoa.",
+        fullDescription: "One of St. Louis's premier holiday light exhibitions, transforming the Missouri Botanical Garden into a glowing evening walk with fire pits and warm seasonal beverages.",
+        highlights: [
+          "More than two million lights and interactive installations",
+          "Smooth, paved pathways easy for all four adults to stroll together",
+          "Hot cocoa, seasonal snacks, and warming fire pits along the trail"
+        ],
+        datePill: "Dec 26–29 • From 5 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 starting at 5:00 PM (closed Dec 24–25; timed entry).",
+        locationAddress: "4344 Shaw Blvd, St. Louis, MO 63110",
+        setting: "Outdoor • Paved Botanical Gardens",
+        tags: ["Advance Booking", "Evening Activity"],
+        tips: "Timed-entry evening tickets between Dec 26 and Dec 29 typically sell out—reserve online in advance."
+      },
+      {
+        id: 23,
+        title: "Winterfest at Kiener Plaza Park",
+        category: "Holiday Lights",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Downtown STL",
+        duration: "1.5–2 Hours",
+        summary: "Outdoor ice skating, curling lanes, fire pits, and reservable heated igloos in the heart of downtown St. Louis.",
+        fullDescription: "Kiener Plaza transforms into a downtown winter village with ice skating, group curling lanes, s'mores fire pits, and private heated igloos.",
+        highlights: [
+          "Group curling lanes—great low-pressure fun for four adults",
+          "Reservable private heated igloos for 90 minutes",
+          "Outdoor fire pits with s'mores kits and skyline views"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Dec 24 (4:00–8:00 PM) and Dec 26–29 (12:00–8:00 PM; closed Dec 25).",
+        locationAddress: "500 Chestnut St, St. Louis, MO 63101",
+        setting: "Outdoor & Heated Igloos • Downtown Plaza",
+        tags: ["Advance Booking", "Evening Activity"],
+        tips: "Book a curling lane or heated igloo online ahead of time if you want a reserved home base."
+      },
+      {
+        id: 24,
+        title: "St. Louis Union Station Holiday Experiences",
+        category: "Holiday Lights",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Downtown STL",
+        duration: "2–3 Hours",
+        summary: "Hourly 3D Grand Hall ceiling light show, enclosed St. Louis Wheel gondolas, St. Louis Aquarium, and evening Polar Express train rides.",
+        fullDescription: "Housed inside a restored 1894 train terminal, Union Station offers multiple weather-proof holiday experiences under one roof, making it a reliable choice on chilly days.",
+        highlights: [
+          "Hourly 3D light projections across the 65-foot Grand Hall ceiling",
+          "Climate-controlled enclosed gondolas on the 200-foot St. Louis Wheel",
+          "Indoor St. Louis Aquarium and evening Polar Express train rides (Dec 26–29)"
+        ],
+        datePill: "Dec 26–29 (Indoor Complex)",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Polar Express runs Dec 26–29; Grand Hall, Wheel & Aquarium open daily (closed Dec 25; reduced Dec 24 hours).",
+        locationAddress: "1820 Market St, St. Louis, MO 63103",
+        setting: "Indoor & Enclosed Gondolas • Historic Terminal",
+        tags: ["Indoor", "Evening Activity"],
+        tips: "Grab a drink or appetizer in the Grand Hall lounge right before the top of the hour to watch the ceiling light show."
+      },
+      {
+        id: 25,
+        title: "Wild Lights at Saint Louis Zoo",
+        category: "Holiday Lights",
+        area: "South STL & Forest Park",
+        neighborhood: "Forest Park, STL",
+        duration: "1.5 Hours",
+        summary: "Evening walk through over a million twinkling lights, themed animal displays, and cozy fire pits from 5:00 to 8:30 PM on Dec 26–29.",
+        fullDescription: "Stroll through Forest Park's illuminated zoo grounds featuring glowing tunnels, oversized lantern displays, and outdoor warming stations.",
+        highlights: [
+          "Over one million twinkling lights and themed displays",
+          "Outdoor fire pits and seasonal treats along the route",
+          "Easy evening pacing in Forest Park"
+        ],
+        datePill: "Dec 26–29 • 5–8:30 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 8:30 PM, last entry 8:00 PM (closed Dec 24–25).",
+        locationAddress: "1 Government Dr, St. Louis, MO 63110",
+        setting: "Outdoor • Forest Park Grounds",
+        tags: ["Advance Booking", "Evening Activity"],
+        tips: "Reserve timed-entry slots online early for the week after Christmas."
+      },
+      {
+        id: 26,
+        title: "Winter Wonderland at Tilles Park",
+        category: "Holiday Lights",
+        area: "South STL & Forest Park",
+        neighborhood: "Ladue / STL County",
+        duration: "30–45 Minutes",
+        summary: "Cozy drive-through holiday light display enjoyed from the warmth of your car, nightly 5:00–9:00 PM on Dec 26–29.",
+        fullDescription: "If late-December temperatures dip, all four of you can stay warm in one car while cruising through illuminated tunnels and animated holiday scenes.",
+        highlights: [
+          "100% weather-proof drive-through experience",
+          "Over a million lights and animated holiday vignettes",
+          "No advance reservations needed"
+        ],
+        datePill: "Dec 26–29 • 5–9 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 9:00 PM (closed Dec 24–25).",
+        locationAddress: "9551 Litzsinger Rd, St. Louis, MO 63124",
+        setting: "In-Car Drive-Through • County Park",
+        tags: ["Evening Activity"],
+        tips: "Queue up a holiday playlist in the car and pair with hot cocoa to-go."
+      },
+      {
+        id: 27,
+        title: "Holiday Lights Walk-Through at Grant's Farm",
+        category: "Holiday Lights",
+        area: "South STL & Forest Park",
+        neighborhood: "South STL County",
+        duration: "1.5–2 Hours",
+        summary: "Ride a tram into the illuminated estate, walk through light tunnels, see Clydesdales up close, and reserve lakeside fire pits.",
+        fullDescription: "Grant's Farm opens for a festive evening walk-through from 5:00 to 10:00 PM on Dec 26–29, combining twinkling light tunnels, Tiergarten animal encounters, and private lakeside fire pits.",
+        highlights: [
+          "Tram ride into the illuminated historic grounds",
+          "Walk-through light tunnels and up-close Clydesdale viewing",
+          "Reservable private lakeside fire pits with s'mores and hot chocolate"
+        ],
+        datePill: "Dec 26–29 • 5–10 PM",
+        availableDates: ["Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Nightly Dec 26–29 from 5:00 PM to 10:00 PM, last entry 9:00 PM (closed Dec 24–25).",
+        locationAddress: "7385 Grant Rd, St. Louis, MO 63123",
+        setting: "Outdoor • Historic Estate & Tram",
+        tags: ["Advance Booking", "Evening Activity"],
+        tips: "Booking a private lakeside fire pit gives your group a warm gathering spot between walks."
+      },
+
+      // 6. Landmarks & Food Halls (6)
+      {
+        id: 28,
+        title: "The Gateway Arch & Tram Ride",
+        category: "Landmarks & Food Halls",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Downtown Riverfront",
+        duration: "1.5–2 Hours",
+        summary: "Extended holiday hours Dec 26–29 (9:00 AM–8:00 PM) let you ride the tram to the top after dark for illuminated skyline and river views.",
+        fullDescription: "Iconic 630-foot stainless-steel monument on the Mississippi riverfront, offering panoramic daytime or evening tram rides to the top observation deck plus underground engineering and westward expansion galleries.",
+        highlights: [
+          "Evening tram rides until 8:00 PM on Dec 26–29",
+          "360-degree views of the lit downtown skyline and Mississippi River",
+          "Indoor underground visitor center and galleries"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Dec 24 (9 AM–4 PM) and Dec 26–29 (9 AM–8 PM); closed Dec 25.",
+        locationAddress: "11 N 4th St, St. Louis, MO 63102",
+        setting: "Indoor Tram & Observation Deck • Riverfront Park",
+        tags: ["Indoor", "Advance Booking", "Evening Activity"],
+        tips: "Reserve tram ride time slots online in advance, especially for late-afternoon sunset or evening views."
+      },
+      {
+        id: 29,
+        title: "Old Courthouse & Old Cathedral",
+        category: "Landmarks & Food Halls",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Downtown Riverfront",
+        duration: "45–60 Minutes",
+        summary: "Newly restored 19th-century courtrooms and the 1834 limestone Basilica of Saint Louis, King of France—steps from the Arch grounds.",
+        fullDescription: "Two architectural landmarks sit right alongside the Arch grounds: the newly renovated Old Courthouse (site of the Dred Scott freedom suits) and the 1834 Greek Revival Old Cathedral, the oldest surviving cathedral west of the Mississippi.",
+        highlights: [
+          "Newly restored 19th-century courtrooms and rotunda at Old Courthouse",
+          "1834 Greek Revival limestone architecture at the Old Cathedral",
+          "Easy 15-to-20 minute self-guided stops steps apart"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Old Courthouse open Dec 24 (9 AM–4 PM) & Dec 26–29 (9 AM–5 PM); closed Dec 25.",
+        locationAddress: "11 N 4th St & 209 Walnut St, St. Louis, MO 63102",
+        setting: "Indoor • Historic Architecture",
+        tags: ["Indoor"],
+        tips: "Step inside the Old Cathedral outside scheduled Mass times for a quiet architectural pause."
+      },
+      {
+        id: 30,
+        title: "The Cathedral Basilica of St. Louis",
+        category: "Landmarks & Food Halls",
+        area: "Central West End / Delmar Loop",
+        neighborhood: "Central West End",
+        duration: "30–45 Minutes",
+        summary: "Home to 83,000 square feet of gilded Romanesque-Byzantine ceiling mosaics crafted from more than 41 million glass tesserae.",
+        fullDescription: "One of the largest mosaic installations in the Western Hemisphere, featuring soaring gilded arches and luminous domes in the heart of the Central West End.",
+        highlights: [
+          "83,000 sq ft of intricate ceiling and dome mosaics",
+          "Striking Romanesque-Byzantine indoor architecture",
+          "Minutes from Central West End cafes and lunch spots"
+        ],
+        datePill: "Dec 26–29 (Best Sightseeing)",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open daily 7:00 AM–5:00 PM; Dec 26–29 offers the widest sightseeing window outside holiday Masses.",
+        locationAddress: "4431 Lindell Blvd, St. Louis, MO 63108",
+        setting: "Indoor • Architectural Landmark",
+        tags: ["Indoor"],
+        tips: "Easy 30-minute stop on the way between Midtown and Forest Park."
+      },
+      {
+        id: 31,
+        title: "Saint Louis Art Museum",
+        category: "Landmarks & Food Halls",
+        area: "South STL & Forest Park",
+        neighborhood: "Forest Park, STL",
+        duration: "1–2 Hours",
+        summary: "Beaux-Arts 1904 World's Fair landmark overlooking Art Hill, ideal for an unhurried, pick-your-favorite-wing walk on Dec 26, 27, or 29.",
+        fullDescription: "Housed in a grand 1904 World's Fair pavilion paired with a modern wing, the museum's flexible layout lets everyone wander through specific galleries—such as Impressionism or American art—without committing to a full-day marathon.",
+        highlights: [
+          "Grand 1904 World's Fair Beaux-Arts architecture atop Art Hill",
+          "Flexible self-guided pacing—browse one or two wings at leisure",
+          "Scenic Forest Park views right outside"
+        ],
+        datePill: "Dec 26, 27 & 29",
+        availableDates: ["Dec 26", "Dec 27", "Dec 29"],
+        scheduleDetails: "Open Sat Dec 26, Sun Dec 27 & Tue Dec 29 (10:00 AM–5:00 PM). Closed Dec 25 & Mon Dec 28.",
+        locationAddress: "1 Fine Arts Dr, St. Louis, MO 63110",
+        setting: "Indoor • Landmark Pavilion",
+        tags: ["Indoor"],
+        tips: "Skip if anyone prefers active outings over galleries, or keep it to a breezy 45-minute highlight walk."
+      },
+      {
+        id: 32,
+        title: "City Foundry STL Food Hall & Alamo Drafthouse",
+        category: "Landmarks & Food Halls",
+        area: "Downtown & Midtown STL",
+        neighborhood: "Midtown STL",
+        duration: "1.5–3 Hours",
+        summary: "A 1929 industrial complex converted into nearly two dozen independent kitchens and a reserved-recliner cinema with seatside dining.",
+        fullDescription: "Eliminate group dinner debates at St. Louis's premier food hall where everyone orders from their favorite kitchen, paired with an on-site Alamo Drafthouse screening winter films with food and drink service at your seat.",
+        highlights: [
+          "Nearly 20 independent kitchens under one roof—no single-menu compromise",
+          "Alamo Drafthouse Cinema with reserved reclining seats",
+          "Shares the complex with Puttshack and The Candle Fusion Studio"
+        ],
+        datePill: "Dec 24 & Dec 26–29",
+        availableDates: ["Dec 24", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "Open Dec 24 (reduced holiday hours) and daily Dec 26–29 (closed Dec 25).",
+        locationAddress: "3730 Foundry Way, St. Louis, MO 63110",
+        setting: "Indoor • Food Hall & Cinema",
+        tags: ["Indoor", "Evening Activity"],
+        tips: "Perfect anchor stop in Midtown to combine lunch/dinner with mini golf or candle pouring."
+      },
+      {
+        id: 33,
+        title: "South Main Historic District & Foundry Art Centre",
+        category: "Landmarks & Food Halls",
+        area: "St. Charles / St. Peters",
+        neighborhood: "St. Charles",
+        duration: "1–2 Hours",
+        summary: "Preserved 19th-century riverfront brick streets paired with open working artist studios inside a renovated 1920s train-car factory.",
+        fullDescription: "Walk South Main's quiet brick sidewalks and 19th-century federal-style storefronts, then head just north to the Foundry Art Centre to watch resident artists at work in open upstairs studios.",
+        highlights: [
+          "Scenic 19th-century brick architecture along the Missouri River",
+          "Working resident artist studios in a 1920s train-car factory",
+          "Relaxed, unhurried afternoon pace"
+        ],
+        datePill: "Dec 24–29 (Studios Dec 26 & 29)",
+        availableDates: ["Dec 24", "Dec 25", "Dec 26", "Dec 27", "Dec 28", "Dec 29"],
+        scheduleDetails: "South Main walkable daily; Foundry Art Centre open Sat Dec 26 & Tue Dec 29 (10:00 AM–5:00 PM).",
+        locationAddress: "South Main St & 520 N Main Center, St. Charles, MO 63301",
+        setting: "Outdoor Stroll & Indoor Studios",
+        tags: ["Indoor"],
+        tips: "Target Saturday Dec 26 or Tuesday Dec 29 to catch both the riverfront stroll and open artist studios."
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Classes & Workshops",
+      "Escape Rooms & Arenas",
+      "Games & Active Outings",
+      "Shows & Sports",
+      "Holiday Lights",
+      "Landmarks & Food Halls"
+    ];
+
+    const DATE_OPTIONS = [
+      { value: "all", label: "All Dates" },
+      { value: "Dec 24", label: "Thu Dec 24" },
+      { value: "Dec 25", label: "Fri Dec 25" },
+      { value: "Dec 26", label: "Sat Dec 26" },
+      { value: "Dec 27", label: "Sun Dec 27" },
+      { value: "Dec 28", label: "Mon Dec 28" },
+      { value: "Dec 29", label: "Tue Dec 29" }
+    ];
+
+    const QUICK_TAGS = [
+      "Indoor",
+      "Advance Booking",
+      "Puzzle / Tabletop",
+      "Hands-On Maker",
+      "Evening Activity"
+    ];
+
+    const CATEGORY_STYLES = {
+      "Classes & Workshops": "bg-amberwarm-100 text-amberwarm-800 border border-amberwarm-500/20",
+      "Escape Rooms & Arenas": "bg-cranberry-50 text-cranberry-700 border border-cranberry-600/20",
+      "Games & Active Outings": "bg-indigo-50 text-indigo-800 border border-indigo-600/20",
+      "Shows & Sports": "bg-purple-50 text-purple-800 border border-purple-600/20",
+      "Holiday Lights": "bg-forest-50 text-forest-700 border border-forest-600/20",
+      "Landmarks & Food Halls": "bg-sky-50 text-sky-800 border border-sky-600/20"
+    };
+
+    const STORAGE_KEY = "stl_holiday_catalog_favorites_v2";
+
+    let state = {
+      selectedCategory: "All",
+      selectedDate: "all",
+      selectedArea: "all",
+      selectedTags: new Set(),
+      searchQuery: "",
+      shortlist: {},
+      activeModalItemId: null
+    };
+
+    function loadShortlist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.shortlist = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Could not read favorites from localStorage:", err);
+      }
+    }
+
+    function persistShortlist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.shortlist));
+      } catch (err) {
+        console.warn("Could not save favorites to localStorage:", err);
+      }
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat;
+        const count = cat === "All"
+          ? CATALOG_ITEMS.length
+          : CATALOG_ITEMS.filter(item => item.category === cat).length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              isActive
+                ? "bg-forest-600 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-alabaster-200 hover:bg-alabaster-100"
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${
+              isActive ? "bg-white/20 text-white" : "bg-alabaster-100 text-mutedslate"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDatePills() {
+      const container = document.getElementById("datePillsContainer");
+      container.innerHTML = DATE_OPTIONS.map(opt => {
+        const isActive = state.selectedDate === opt.value;
+        return `
+          <button
+            type="button"
+            onclick="selectDate('${opt.value}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
+              isActive
+                ? "bg-cranberry-600 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-alabaster-200 hover:bg-alabaster-50"
+            }"
+          >
+            ${opt.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderQuickTags() {
+      const container = document.getElementById("quickTagContainer");
+      container.innerHTML = QUICK_TAGS.map(tag => {
+        const active = state.selectedTags.has(tag);
+        return `
+          <button
+            type="button"
+            onclick="toggleQuickTag('${tag.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium transition ${
+              active
+                ? "bg-charcoal-900 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-alabaster-200 hover:border-charcoal-800/40"
+            }"
+          >
+            ${active ? '<span>✓</span>' : ''}
+            <span>${tag}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return CATALOG_ITEMS.filter(item => {
+        if (state.selectedCategory !== "All" && item.category !== state.selectedCategory) {
+          return false;
+        }
+        if (state.selectedDate !== "all" && !item.availableDates.includes(state.selectedDate)) {
+          return false;
+        }
+        if (state.selectedArea !== "all" && item.area !== state.selectedArea) {
+          return false;
+        }
+        for (const requiredTag of state.selectedTags) {
+          if (!item.tags.includes(requiredTag)) {
+            return false;
+          }
+        }
+        if (q) {
+          const haystack = [
+            item.title,
+            item.category,
+            item.area,
+            item.neighborhood,
+            item.summary,
+            item.fullDescription,
+            item.tips,
+            ...item.highlights,
+            ...item.tags
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsText = document.getElementById("resultsCountText");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+
+      const items = getFilteredItems();
+
+      const hasActiveFilters =
+        state.selectedCategory !== "All" ||
+        state.selectedDate !== "all" ||
+        state.selectedArea !== "all" ||
+        state.selectedTags.size > 0 ||
+        state.searchQuery.trim() !== "";
+
+      resetBtn.classList.toggle("hidden", !hasActiveFilters);
+      resultsText.textContent = items.length === CATALOG_ITEMS.length
+        ? `Showing all ${CATALOG_ITEMS.length} curated options`
+        : `Showing ${items.length} of ${CATALOG_ITEMS.length} options`;
+
+      if (items.length === 0) {
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = items.map(item => {
+        const isSaved = Boolean(state.shortlist[item.id]);
+        const savedDay = isSaved ? state.shortlist[item.id].day : null;
+        const badgeStyle = CATEGORY_STYLES[item.category] || "bg-alabaster-100 text-charcoal-800";
+
+        return `
+          <article
+            onclick="openDetailModal(${item.id})"
+            class="card-hover cursor-pointer bg-white border ${
+              isSaved ? "border-forest-600 ring-1 ring-forest-600/20" : "border-alabaster-200"
+            } rounded-2xl p-5 shadow-2xs hover:shadow-md flex flex-col justify-between"
+          >
+            <div>
+              <!-- Top Row: Category & Duration -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                  ${item.category}
+                </span>
+                <span class="text-[11px] font-medium text-mutedslate bg-alabaster-100 px-2.5 py-0.5 rounded-md">
+                  ${item.duration}
+                </span>
+              </div>
+
+              <!-- Neighborhood -->
+              <div class="flex items-center gap-1 text-xs font-medium text-mutedslate mb-1">
+                <svg class="w-3.5 h-3.5 text-forest-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="truncate">${item.neighborhood}</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-serif text-lg font-bold text-charcoal-900 leading-snug mb-2">
+                ${item.title}
+              </h3>
+
+              <!-- Concise Description -->
+              <p class="text-sm text-charcoal-800/90 leading-relaxed mb-3">
+                ${item.summary}
+              </p>
+
+              <!-- Key Highlight Pill -->
+              <p class="text-xs text-mutedslate bg-alabaster-50 border border-alabaster-200/80 rounded-xl px-3 py-2 mb-4">
+                <span class="font-semibold text-charcoal-900">Highlight:</span> ${item.highlights[0]}
+              </p>
+            </div>
+
+            <!-- Bottom Metadata & Actions -->
+            <div class="pt-3.5 border-t border-alabaster-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-lg">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>${item.datePill}</span>
+                </span>
+
+                ${isSaved && savedDay && savedDay !== "Unassigned" ? `
+                  <span class="text-[11px] font-bold text-cranberry-700 bg-cranberry-50 px-2 py-0.5 rounded-md">
+                    Planned: ${savedDay}
+                  </span>
+                ` : ""}
+              </div>
+
+              <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                <button
+                  type="button"
+                  onclick="openDetailModal(${item.id})"
+                  class="flex-1 bg-alabaster-100 hover:bg-alabaster-200 text-charcoal-900 text-xs font-semibold py-2.5 px-3 rounded-xl transition"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleShortlistItem(${item.id})"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl transition ${
+                    isSaved
+                      ? "bg-forest-600 hover:bg-forest-700 text-white shadow-2xs"
+                      : "bg-charcoal-900 hover:bg-charcoal-800 text-white"
+                  }"
+                >
+                  ${isSaved ? `
+                    <svg class="w-3.5 h-3.5 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Favorited</span>
+                  ` : `
+                    <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                    </svg>
+                    <span>Save Favorite</span>
+                  `}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(category) {
+      state.selectedCategory = category;
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    function selectDate(dateVal) {
+      state.selectedDate = dateVal;
+      renderDatePills();
+      renderCatalog();
+    }
+
+    function toggleQuickTag(tag) {
+      if (state.selectedTags.has(tag)) {
+        state.selectedTags.delete(tag);
+      } else {
+        state.selectedTags.add(tag);
+      }
+      renderQuickTags();
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      state.searchQuery = "";
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = "All";
+      state.selectedDate = "all";
+      state.selectedArea = "all";
+      state.selectedTags.clear();
+      state.searchQuery = "";
+
+      document.getElementById("areaFilter").value = "all";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+
+      renderCategoryTabs();
+      renderDatePills();
+      renderQuickTags();
+      renderCatalog();
+    }
+
+    function toggleShortlistItem(id, customDay = null) {
+      if (state.shortlist[id]) {
+        delete state.shortlist[id];
+        showToast("Removed from favorites");
+      } else {
+        state.shortlist[id] = {
+          id,
+          day: customDay || "Unassigned"
+        };
+        showToast("Saved to favorites");
+      }
+      persistShortlist();
+      updateShortlistBadges();
+      renderCatalog();
+      renderShortlistDrawer();
+      if (state.activeModalItemId === id) {
+        updateModalFooterControls(id);
+      }
+    }
+
+    function assignShortlistDay(id, day) {
+      if (!state.shortlist[id]) {
+        state.shortlist[id] = { id, day };
+      } else {
+        state.shortlist[id].day = day;
+      }
+      persistShortlist();
+      updateShortlistBadges();
+      renderCatalog();
+      renderShortlistDrawer();
+      showToast(day === "Unassigned" ? "Day unassigned" : `Assigned to ${day}`);
+    }
+
+    function updateShortlistBadges() {
+      const count = Object.keys(state.shortlist).length;
+      document.getElementById("mobileShortlistBadge").textContent = count;
+      document.getElementById("desktopShortlistBadge").textContent = count;
+    }
+
+    function openDetailModal(id) {
+      const item = CATALOG_ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      state.activeModalItemId = id;
+
+      const badge = document.getElementById("modalCategoryBadge");
+      badge.textContent = item.category;
+      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${CATEGORY_STYLES[item.category] || ""}`;
+
+      document.getElementById("modalAreaBadge").textContent = `${item.neighborhood} (${item.area})`;
+      document.getElementById("modalDurationBadge").textContent = `Typical Pacing: ${item.duration}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalFullDescription").textContent = item.fullDescription;
+      document.getElementById("modalSchedule").textContent = item.scheduleDetails;
+      document.getElementById("modalLocation").textContent = item.locationAddress;
+      document.getElementById("modalSetting").textContent = item.setting;
+      document.getElementById("modalTips").textContent = item.tips;
+
+      const highlightsEl = document.getElementById("modalHighlights");
+      highlightsEl.innerHTML = item.highlights.map(h => `<li>${h}</li>`).join("");
+
+      const tagsEl = document.getElementById("modalTags");
+      tagsEl.innerHTML = item.tags.map(t => `
+        <span class="text-xs font-medium bg-white border border-alabaster-200 text-charcoal-800 px-2.5 py-1 rounded-lg">
+          #${t}
+        </span>
+      `).join("");
+
+      updateModalFooterControls(id);
+
+      document.getElementById("detailModal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function updateModalFooterControls(id) {
+      const isSaved = Boolean(state.shortlist[id]);
+      const daySelect = document.getElementById("modalDaySelect");
+      const saveBtn = document.getElementById("modalSaveBtn");
+
+      daySelect.value = isSaved ? state.shortlist[id].day : "Unassigned";
+
+      if (isSaved) {
+        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest-600 hover:bg-forest-700 text-white transition";
+        saveBtn.innerHTML = `
+          <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+          <span>Favorited (Remove)</span>
+        `;
+      } else {
+        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-charcoal-900 hover:bg-charcoal-800 text-white transition";
+        saveBtn.innerHTML = `
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+          <span>Save Favorite</span>
+        `;
+      }
+    }
+
+    function handleModalDayChange() {
+      const id = state.activeModalItemId;
+      if (!id) return;
+      const selectedDay = document.getElementById("modalDaySelect").value;
+      assignShortlistDay(id, selectedDay);
+      updateModalFooterControls(id);
+    }
+
+    function toggleShortlistFromModal() {
+      const id = state.activeModalItemId;
+      if (!id) return;
+      const selectedDay = document.getElementById("modalDaySelect").value;
+      toggleShortlistItem(id, selectedDay);
+    }
+
+    function closeDetailModal() {
+      state.activeModalItemId = null;
+      document.getElementById("detailModal").classList.add("hidden");
+      if (document.getElementById("shortlistDrawer").classList.contains("hidden")) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    function toggleShortlistDrawer(open) {
+      const drawer = document.getElementById("shortlistDrawer");
+      cancelClearShortlist();
+      if (open) {
+        renderShortlistDrawer();
+        drawer.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+      } else {
+        drawer.classList.add("hidden");
+        if (document.getElementById("detailModal").classList.contains("hidden")) {
+          document.body.classList.remove("overflow-hidden");
+        }
+      }
+    }
+
+    function renderShortlistDrawer() {
+      const container = document.getElementById("shortlistContent");
+      const countLabel = document.getElementById("drawerCountLabel");
+      const copyBtn = document.getElementById("copyShortlistBtn");
+      const clearBtn = document.getElementById("clearShortlistBtn");
+
+      const savedEntries = Object.values(state.shortlist)
+        .map(entry => ({
+          ...entry,
+          item: CATALOG_ITEMS.find(i => i.id === entry.id)
+        }))
+        .filter(entry => Boolean(entry.item));
+
+      const count = savedEntries.length;
+      countLabel.textContent = `${count} ${count === 1 ? "item" : "items"} saved`;
+      copyBtn.disabled = count === 0;
+      clearBtn.disabled = count === 0;
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-12 h-12 rounded-full bg-alabaster-100 text-amberwarm-500 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal-900 mb-1">No favorites saved yet</h3>
+            <p class="text-xs text-mutedslate leading-relaxed max-w-xs mx-auto">
+              Tap "Save Favorite" on any activity card to collect ideas for your wife and parents, then copy and text or email your list anytime.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const dayOptions = [
+        "Unassigned",
+        "Thu, Dec 24",
+        "Fri, Dec 25",
+        "Sat, Dec 26",
+        "Sun, Dec 27",
+        "Mon, Dec 28",
+        "Tue, Dec 29"
+      ];
+
+      container.innerHTML = savedEntries.map(({ item, day }) => `
+        <div class="bg-white border border-alabaster-200 rounded-xl p-4 shadow-2xs space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-forest-600">${item.category}</span>
+              <h4
+                onclick="toggleShortlistDrawer(false); openDetailModal(${item.id});"
+                class="font-serif text-base font-bold text-charcoal-900 hover:text-forest-600 cursor-pointer leading-snug"
+              >
+                ${item.title}
+              </h4>
+              <p class="text-xs text-mutedslate mt-0.5">${item.neighborhood} • ${item.datePill}</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleShortlistItem(${item.id})"
+              class="text-mutedslate hover:text-cranberry-600 p-1 rounded-lg transition"
+              title="Remove favorite"
+              aria-label="Remove ${item.title}"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-alabaster-100">
+            <label class="text-[11px] font-semibold text-mutedslate">Target Day:</label>
+            <select
+              onchange="assignShortlistDay(${item.id}, this.value)"
+              class="bg-alabaster-50 border border-alabaster-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-forest-600/30"
+            >
+              ${dayOptions.map(opt => `
+                <option value="${opt}" ${day === opt ? "selected" : ""}>
+                  ${opt === "Unassigned" ? "Unassigned (Decide Later)" : opt}
+                </option>
+              `).join("")}
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function requestClearShortlist() {
+      document.getElementById("clearConfirmBar").classList.remove("hidden");
+    }
+
+    function cancelClearShortlist() {
+      document.getElementById("clearConfirmBar").classList.add("hidden");
+    }
+
+    function confirmClearShortlist() {
+      state.shortlist = {};
+      persistShortlist();
+      updateShortlistBadges();
+      renderCatalog();
+      renderShortlistDrawer();
+      cancelClearShortlist();
+      showToast("Favorites cleared");
+    }
+
+    function copyShortlistToClipboard() {
+      const savedEntries = Object.values(state.shortlist)
+        .map(entry => ({
+          ...entry,
+          item: CATALOG_ITEMS.find(i => i.id === entry.id)
+        }))
+        .filter(entry => Boolean(entry.item));
+
+      if (savedEntries.length === 0) return;
+
+      const dayOrder = [
+        "Thu, Dec 24",
+        "Fri, Dec 25",
+        "Sat, Dec 26",
+        "Sun, Dec 27",
+        "Mon, Dec 28",
+        "Tue, Dec 29",
+        "Unassigned"
+      ];
+
+      let lines = [
+        "ST. LOUIS & ST. CHARLES HOLIDAY TRIP FAVORITES (DEC 24–29, 2026)",
+        "Group: 4 Adults",
+        "------------------------------------------------------------"
+      ];
+
+      dayOrder.forEach(dayKey => {
+        const group = savedEntries.filter(e => e.day === dayKey);
+        if (group.length > 0) {
+          lines.push("");
+          lines.push(dayKey === "Unassigned" ? "UNASSIGNED IDEAS (DECIDE LATER):" : `${dayKey.toUpperCase()}:`);
+          group.forEach(({ item }) => {
+            lines.push(`• ${item.title} (${item.neighborhood}) — ${item.scheduleDetails}`);
+          });
+        }
+      });
+
+      const formattedText = lines.join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = formattedText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Favorites list copied! Ready to text or email.");
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("detailModal").classList.contains("hidden")) {
+          closeDetailModal();
+        } else if (!document.getElementById("shortlistDrawer").classList.contains("hidden")) {
+          toggleShortlistDrawer(false);
+        }
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadShortlist();
+      updateShortlistBadges();
+      renderCategoryTabs();
+      renderDatePills();
+      renderQuickTags();
+      renderCatalog();
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+        renderCatalog();
+      });
+
+      document.getElementById("areaFilter").addEventListener("change", (e) => {
+        state.selectedArea = e.target.value;
+        renderCatalog();
+      });
+    });
+  </script>
+</body>
+</html>
